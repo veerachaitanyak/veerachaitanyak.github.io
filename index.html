@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0A6B61" />
+<title>AI Learning Journey</title>
+<meta name="description" content="Find where you stand in AI and get a clear, trackable path forward." />
+<link rel="canonical" href="https://veerachaitanyak.github.io/" />
+<!-- icons -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- social link preview (LinkedIn, WhatsApp, X, iMessage, Slack) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AI Learning Journey" />
+<meta property="og:title" content="AI Learning Journey — find your level, get your path" />
+<meta property="og:description" content="Find where you stand in AI and get a personalized, trackable roadmap — from Foundations to Agents — in under 3 minutes." />
+<meta property="og:url" content="https://veerachaitanyak.github.io/" />
+<meta property="og:image" content="https://veerachaitanyak.github.io/og-cover.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="AI Learning Journey — a personalized AI roadmap from Foundations to Agents" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI Learning Journey — find your level, get your path" />
+<meta name="twitter:description" content="Find where you stand in AI and get a personalized, trackable roadmap — from Foundations to Agents." />
+<meta name="twitter:image" content="https://veerachaitanyak.github.io/og-cover.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light;
+  --bg:#F7F5EF; --surface:#FFFFFF; --surface-2:#F1EEE4; --raise:#FBFAF6;
+  --ink:#16201D; --ink-soft:#48544F; --muted:#7C887F; --border:#E5E1D4; --border-2:#D7D2C2;
+  --teal:#0A6B61; --teal-strong:#08564E; --teal-soft:#DCEFEA; --teal-ink:#0A6B61;
+  --indigo:#4338CA; --indigo-strong:#372EAF; --indigo-soft:#E5E3FB; --indigo-ink:#3A30B0;
+  --good:#0A6B61;
+  --rag-g:#16A34A; --rag-a:#F59E0B; --rag-r:#DC2626;
+  --shadow:0 1px 2px rgba(20,32,28,.05),0 8px 28px -12px rgba(20,32,28,.18);
+  --shadow-lg:0 24px 60px -20px rgba(20,32,28,.32);
+  --r:14px; --r-sm:10px; --r-lg:22px;
+  --maxw:920px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1413; --surface:#141D1B; --surface-2:#1B2623; --raise:#18211F;
+  --ink:#ECF2EF; --ink-soft:#BAC6C1; --muted:#7F8E89; --border:#273330; --border-2:#324440;
+  --teal:#2BB6A3; --teal-strong:#46D6C0; --teal-soft:#10302B; --teal-ink:#7FE6D6;
+  --indigo:#8E88F6; --indigo-strong:#A9A4FF; --indigo-soft:#1B1E3A; --indigo-ink:#B7B2FF;
+  --good:#2BB6A3;
+  --rag-g:#34D399; --rag-a:#FBBF24; --rag-r:#F87171;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.55);
+  --shadow-lg:0 26px 64px -22px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+}
+h1,h2,h3,.display{font-family:"Fraunces",Georgia,serif; font-weight:600; line-height:1.1; letter-spacing:-.01em; margin:0}
+a{color:var(--teal-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--teal); outline-offset:2px; border-radius:6px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+.site-header{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 86%, transparent); -webkit-backdrop-filter:saturate(1.4) blur(10px); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--border)}
+.site-header .wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{display:flex; align-items:center; gap:11px; font-family:"Fraunces"; font-weight:600; font-size:18px; letter-spacing:-.01em}
+.brand svg{flex:none}
+.brand .sub{font-family:"Hanken Grotesk"; font-weight:500; font-size:12px; color:var(--muted); letter-spacing:.02em; text-transform:uppercase}
+.brand .byline{display:inline-block; margin-top:1px; font-family:"Hanken Grotesk"; font-weight:600; font-size:12px; color:var(--muted); letter-spacing:.01em; text-decoration:none}
+.brand .byline:hover{color:var(--teal-ink); text-decoration:underline}
+.head-right{display:flex; align-items:center; gap:14px}
+.hello{font-weight:600; font-size:14px; color:var(--ink-soft); white-space:nowrap}
+.hello b{color:var(--teal-ink); font-weight:700}
+@media(max-width:600px){.hello{display:none}}
+main{padding:34px 0 40px}
+.view{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+/* ---------- Reusable ---------- */
+.eyebrow{font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal-ink)}
+.lead{color:var(--ink-soft); font-size:17px; max-width:60ch}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow); padding:30px}
+@media(max-width:560px){.card{padding:22px}}
+.stack>*+*{margin-top:14px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+.btn{appearance:none; border:1px solid transparent; cursor:pointer; font-weight:600; font-size:15.5px;
+  padding:13px 22px; border-radius:var(--r); transition:transform .12s ease,background .2s,border-color .2s,opacity .2s; display:inline-flex; align-items:center; gap:9px; justify-content:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal); color:#fff}
+.btn-primary:hover{background:var(--teal-strong)}
+[data-theme="dark"] .btn-primary{color:#062420}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--border-2)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+.iconbtn{appearance:none; background:var(--surface); border:1px solid var(--border-2); color:var(--ink); width:40px; height:40px; border-radius:11px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .2s}
+.iconbtn:hover{background:var(--surface-2)}
+
+label.field{display:block}
+.timeset{border:0; padding:0; margin:0; min-width:0}
+.timeset legend{padding:0; display:block; width:100%}
+.field .lab{font-weight:600; font-size:14px; margin-bottom:7px; display:block}
+input[type=text],input[type=number],select{
+  width:100%; font:inherit; color:var(--ink); background:var(--raise); border:1px solid var(--border-2);
+  border-radius:var(--r); padding:13px 15px; transition:border-color .2s, box-shadow .2s}
+input:focus,select:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px var(--teal-soft)}
+
+/* choice chips */
+.choices{display:flex; flex-wrap:wrap; gap:9px}
+.choice{appearance:none; cursor:pointer; background:var(--raise); border:1.5px solid var(--border-2); color:var(--ink);
+  border-radius:var(--r); padding:11px 15px; font:inherit; font-size:14.5px; font-weight:500; transition:all .16s ease}
+.choice:hover{border-color:var(--teal)}
+.choice[aria-pressed="true"]{background:var(--teal-soft); border-color:var(--teal); color:var(--teal-ink); font-weight:600}
+
+/* segmented (time) */
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+@media(max-width:560px){.seg{grid-template-columns:1fr}}
+.seg .choice{flex-direction:column; align-items:flex-start; padding:14px 16px; gap:2px}
+.seg .choice b{font-size:15.5px; font-weight:700}
+.seg .choice span{font-size:12.5px; color:var(--muted)}
+.seg .choice[aria-pressed="true"] span{color:var(--teal-ink)}
+
+/* ---------- Welcome ---------- */
+.hero{display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center}
+.resume{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:var(--teal-soft); border:1px solid var(--teal); border-radius:var(--r); padding:13px 18px; margin-bottom:28px}
+.resume span{font-weight:600; font-size:15px; color:var(--teal-ink)}
+.resume .btn{padding:10px 16px; font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr; gap:24px}}
+.hero h1{font-size:clamp(34px,6vw,52px); margin:14px 0 16px}
+.hero .accent{color:var(--teal-ink)}
+.mapfig{display:flex; justify-content:center}
+.mapfig svg{width:100%; max-width:480px; height:auto}
+@media(max-width:820px){.mapfig svg{max-width:380px}}
+@media(max-width:420px){.mapfig svg{max-width:320px}}
+
+/* ---------- Steps / progress dots ---------- */
+.crumbs{display:flex; gap:7px; align-items:center; margin-bottom:26px; flex-wrap:wrap}
+.crumbs i{display:block; width:26px; height:4px; border-radius:3px; background:var(--border-2)}
+.crumbs i.on{background:var(--teal)}
+.crumbs i.cur{background:var(--teal); box-shadow:0 0 0 3px var(--teal-soft)}
+
+/* ---------- Fork ---------- */
+.fork{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media(max-width:720px){.fork{grid-template-columns:1fr}}
+.fork .forkcard{display:flex; flex-direction:column; align-items:flex-start; text-align:left; cursor:pointer; font:inherit; color:inherit; transition:transform .15s ease, border-color .2s, box-shadow .2s}
+.fork .forkcard:hover{transform:translateY(-3px); border-color:var(--teal); box-shadow:var(--shadow-lg)}
+.fork .forkcard:focus-visible{outline:2.5px solid var(--teal); outline-offset:2px}
+.fork .tag{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-ink); margin-bottom:8px}
+.fork .forkcard.alt .tag{color:var(--indigo-ink)}
+.fork .h3{font-size:23px; font-family:"Fraunces"; font-weight:600; margin-bottom:8px}
+.fork .fork-p{color:var(--ink-soft); font-size:15px; flex:1; font-weight:400}
+.fork .fork-cta{margin-top:18px; pointer-events:none}
+
+/* ---------- Quiz ---------- */
+.qbar{height:6px; background:var(--surface-2); border-radius:6px; overflow:hidden; margin-bottom:8px}
+.qbar i{display:block; height:100%; background:var(--teal); transition:width .35s ease}
+.qmeta{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:22px}
+.qstage{color:var(--teal-ink); font-weight:600}
+.qtext{font-family:"Fraunces"; font-weight:500; font-size:24px; line-height:1.25; margin:6px 0 22px}
+.opts{display:flex; flex-direction:column; gap:11px}
+.opt{appearance:none; text-align:left; width:100%; cursor:pointer; background:var(--raise); border:1.5px solid var(--border-2); color:var(--ink);
+  border-radius:var(--r); padding:15px 17px; font:inherit; font-size:15.5px; display:flex; gap:13px; align-items:center; transition:all .15s ease}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:none; width:26px; height:26px; border-radius:8px; background:var(--surface-2); display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--ink-soft)}
+.opt[aria-pressed="true"]{background:var(--teal-soft); border-color:var(--teal)}
+.opt[aria-pressed="true"] .k{background:var(--teal); color:#fff}
+[data-theme="dark"] .opt[aria-pressed="true"] .k{color:#062420}
+.qnav{display:flex; justify-content:space-between; gap:12px; margin-top:24px}
+
+/* ---------- Placement banner ---------- */
+.banner{background:linear-gradient(135deg,var(--teal-soft),transparent); border:1px solid var(--border); border-radius:var(--r-lg); padding:26px 28px; margin-bottom:24px}
+.banner h2{font-size:26px; margin-bottom:6px}
+.banner .gaps{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.pill{font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:999px; background:var(--surface); border:1px solid var(--border-2); color:var(--ink-soft)}
+.pill.warn{color:var(--ink-soft); border-style:dashed; border-color:var(--teal)}
+.pill.warn::before{content:"△ "; color:var(--teal-ink); font-weight:700}
+.rag-head{display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:20px 0 11px}
+.rag-legend{display:inline-flex; gap:13px; font-weight:600; letter-spacing:0; text-transform:none; font-size:12px}
+.rag-legend .k{display:inline-flex; align-items:center; gap:5px; color:var(--muted)}
+.rag{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:8px}
+.rag-item{display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--border-2); border-radius:var(--r-sm); padding:9px 12px}
+.rag-name{flex:1; font-weight:600; font-size:14px}
+.rag-tag{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.rag-dot{width:11px; height:11px; border-radius:50%; flex:none; display:inline-block}
+.rag-g .rag-dot,.rag-dot.g{background:var(--rag-g)} .rag-g .rag-tag{color:var(--rag-g)}
+.rag-a .rag-dot,.rag-dot.a{background:var(--rag-a)} .rag-a .rag-tag{color:var(--rag-a)}
+.rag-r .rag-dot,.rag-dot.r{background:var(--rag-r)} .rag-r .rag-tag{color:var(--rag-r)}
+.reco{margin:16px 0 0; padding:13px 16px; background:var(--surface); border:1px solid var(--border-2); border-left:3px solid var(--teal); border-radius:var(--r-sm); font-size:14.5px; color:var(--ink); font-weight:500}
+.radar-card .radar-wrap{display:flex; justify-content:center; margin-top:8px}
+.radar-card svg{width:100%; max-width:360px; height:auto}
+.achv{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 22px; padding:14px 18px; background:var(--surface); border:1px solid var(--border-2); border-radius:var(--r); box-shadow:var(--shadow)}
+.achv-h{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.achv-row{display:flex; flex-wrap:wrap; gap:8px}
+.badge-chip{font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--teal-soft); color:var(--teal-ink); border:1px solid var(--teal)}
+.badge-chip.gold{background:var(--indigo-soft); color:var(--indigo-ink); border-color:var(--indigo)}
+@keyframes badgePop{0%{transform:scale(.6); opacity:0} 60%{transform:scale(1.12)} 100%{transform:scale(1); opacity:1}}
+.badge-chip.pop{animation:badgePop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes toastPop{0%{transform:translateX(-50%) translateY(0) scale(1)} 30%{transform:translateX(-50%) translateY(0) scale(1.06)} 100%{transform:translateX(-50%) translateY(0) scale(1)}}
+.toast.celebrate{animation:toastPop .5s ease}
+.roles{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+.role{background:var(--raise); border:1px solid var(--border-2); border-radius:var(--r); padding:15px 16px}
+.role-name{font-family:"Fraunces"; font-weight:600; font-size:17px}
+.role-blurb{font-size:13.5px; color:var(--ink-soft); margin:6px 0 11px}
+.role-needs{display:flex; flex-wrap:wrap; gap:6px}
+.role-need{font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:999px; background:var(--surface-2); color:var(--muted); border:1px solid var(--border-2)}
+.role-need.done{background:var(--teal-soft); color:var(--teal-ink); border-color:var(--teal)}
+.role-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.role-pct{font-family:"Fraunces"; font-weight:600; font-size:16px; color:var(--teal-ink)}
+.role-bar{height:6px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin:8px 0 10px}
+.role-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),var(--teal-strong)); border-radius:999px}
+.project{display:flex; gap:11px; align-items:baseline; margin-top:16px; padding:14px 16px; background:var(--indigo-soft); border-radius:var(--r-sm)}
+.project-h{flex:none; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--indigo-ink)}
+.project-t{font-size:14px; color:var(--ink)}
+
+/* hero promise rhythm */
+.promise{list-style:none; display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:18px 0 0}
+.promise li{display:flex; align-items:center; gap:9px; font-weight:600; font-size:14px; color:var(--ink-soft)}
+.promise .pn{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--teal-soft); color:var(--teal-ink); font-size:12.5px; font-weight:700}
+@media(max-width:560px){.promise{flex-direction:column; gap:8px}}
+
+/* result / share */
+.share-card{border:1px solid var(--teal); background:linear-gradient(135deg,var(--teal-soft),transparent)}
+.share-quote{margin:0; padding:14px 16px; background:var(--surface); border:1px solid var(--border-2); border-radius:var(--r); font-size:15px; line-height:1.5; color:var(--ink); font-style:normal}
+.share-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.share-actions .btn{flex:1; min-width:150px}
+.banner.complete{background:linear-gradient(135deg,var(--indigo-soft),var(--teal-soft))}
+
+/* screen-reader-only */
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+/* report card */
+.report-card .rc-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap}
+.rc-title{font-size:23px; margin:6px 0 0; font-family:"Fraunces"; font-weight:600}
+.rc-meta{font-size:13px; color:var(--muted); font-weight:600; white-space:nowrap}
+.rc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-2); border:1px solid var(--border-2); border-radius:var(--r); overflow:hidden; margin:16px 0}
+.rc-stat{background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:3px}
+.rc-val{font-family:"Fraunces"; font-weight:600; font-size:18px; line-height:1.15; color:var(--ink)}
+.rc-lab{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+@media(max-width:560px){.rc-grid{grid-template-columns:repeat(2,1fr)} .rc-val{font-size:16px}}
+
+/* framework strip */
+.framework{margin-top:20px}
+.fw-h{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.fw-row{list-style:none; display:flex; flex-wrap:wrap; gap:7px; padding:0; margin:0; counter-reset:none}
+.fw-step{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink-soft); background:var(--surface-2); border:1px solid var(--border-2); border-radius:999px; padding:4px 10px 4px 5px}
+.fw-n{display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--teal-soft); color:var(--teal-ink); font-size:11px; font-weight:700}
+
+/* demo profiles */
+.demos{margin-top:30px; padding-top:26px; border-top:1px solid var(--border-2)}
+.demos-t{font-size:21px; margin:6px 0 0; font-family:"Fraunces"; font-weight:600}
+.demos-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
+@media(max-width:720px){.demos-row{grid-template-columns:1fr}}
+.demo-card{display:flex; flex-direction:column; gap:5px; align-items:flex-start; text-align:left; cursor:pointer; font:inherit; color:inherit; background:var(--raise); border:1px solid var(--border-2); border-radius:var(--r); padding:15px 16px; transition:transform .15s ease, border-color .2s, box-shadow .2s}
+.demo-card:hover{transform:translateY(-3px); border-color:var(--teal); box-shadow:var(--shadow-lg)}
+.demo-card:focus-visible{outline:2.5px solid var(--teal); outline-offset:2px}
+.demo-card b{font-family:"Fraunces"; font-weight:600; font-size:16px}
+.demo-card span{font-size:13px; color:var(--ink-soft)}
+
+/* demo notice on path */
+.demo-notice{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:var(--indigo-soft); border:1px solid var(--indigo); border-radius:var(--r); padding:13px 18px; margin-bottom:18px; font-size:14px; color:var(--indigo-ink)}
+
+/* ---------- Path map (diagram) ---------- */
+.maprow{display:grid; grid-template-columns:300px 1fr; gap:26px; align-items:center; margin-bottom:8px}
+@media(max-width:720px){.maprow{grid-template-columns:1fr}}
+.maprow svg{width:100%; height:auto}
+.maplegend{font-size:14px; color:var(--ink-soft)}
+.maplegend .key{display:inline-flex; align-items:center; gap:7px; margin-right:16px; font-size:13px}
+.maplegend .dot{width:11px; height:11px; border-radius:3px; display:inline-block}
+
+/* progress meter */
+.meter{margin:8px 0 26px}
+.meter .top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px}
+.meter .pct{font-family:"Fraunces"; font-weight:600; font-size:30px}
+.meter .track{height:12px; background:var(--surface-2); border-radius:999px; overflow:hidden}
+.meter .fill{height:100%; background:linear-gradient(90deg,var(--teal),var(--teal-strong)); width:0; transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.meter-foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:9px; font-size:13px; color:var(--muted)}
+.meter-foot .finish{color:var(--ink-soft)}
+.meter-foot .finish b{color:var(--teal-ink); font-weight:700}
+
+/* stage cards */
+.stages{display:flex; flex-direction:column; gap:16px}
+.stage{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow); overflow:hidden}
+.stage.done{border-color:var(--teal)}
+.stage-h{display:flex; gap:16px; align-items:flex-start; width:100%; padding:22px 24px; cursor:pointer; background:transparent; border:0; font:inherit; color:inherit; text-align:left}
+.stage-h:focus-visible{outline:2.5px solid var(--teal); outline-offset:-3px; border-radius:var(--r-lg)}
+.stage-n{flex:none; width:42px; height:42px; border-radius:12px; background:var(--surface-2); color:var(--ink-soft); display:grid; place-items:center; font-family:"Fraunces"; font-weight:600; font-size:18px}
+.stage.done .stage-n{background:var(--teal); color:#fff}
+[data-theme="dark"] .stage.done .stage-n{color:#062420}
+.stage.now .stage-n{box-shadow:0 0 0 3px var(--teal-soft)}
+.stage.before{opacity:.62; background:var(--surface-2)}
+.stage.before:hover,.stage.before.open{opacity:1}
+.stage.before .stage-n{background:transparent; border:1px dashed var(--border-2); color:var(--muted)}
+.stage-ttl{flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start}
+.stage-ttl .h3{font-size:20px; font-family:"Fraunces"; font-weight:600; line-height:1.15}
+.stage-ttl .tg{font-size:14px; color:var(--ink-soft); margin-top:2px}
+.stage-ttl .badge{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal-ink); margin-top:8px}
+.stage-ttl .badge.now{background:var(--teal); color:#fff; padding:3px 9px; border-radius:999px}
+[data-theme="dark"] .stage-ttl .badge.now{color:#062420}
+.stage-ttl .badge.before{color:var(--muted)}
+.stage-meta{flex:none; text-align:right; font-size:13px; color:var(--muted); display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+.chev{transition:transform .25s ease; color:var(--muted)}
+.stage.open .chev{transform:rotate(180deg)}
+.stage-body{display:none; padding:0 24px 24px; border-top:1px solid var(--border)}
+.stage.open .stage-body{display:block; animation:rise .3s ease both}
+.why{font-size:14.5px; color:var(--ink-soft); margin:18px 0; padding-left:14px; border-left:3px solid var(--teal)}
+.tracks-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px}
+@media(max-width:560px){.tracks-grid{grid-template-columns:1fr}}
+.track-col{background:var(--raise); border:1px solid var(--border); border-radius:var(--r); padding:13px}
+.track-label{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px}
+.track-label.free{color:var(--teal-ink)}
+.track-label.paid{color:var(--indigo-ink)}
+.track-col .reslist{margin-bottom:0; gap:8px}
+.track-col .res{background:var(--surface)}
+.reslist{display:flex; flex-direction:column; gap:9px; margin-bottom:18px}
+.res{display:flex; align-items:center; gap:11px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--r); background:var(--raise); text-decoration:none; color:inherit; cursor:pointer; transition:border-color .2s, box-shadow .2s, transform .12s}
+.res:hover{border-color:var(--teal); box-shadow:var(--shadow); transform:translateY(-1px)}
+.res.paid:hover{border-color:var(--indigo)}
+.res:hover .go{color:var(--teal-ink)}
+.res.paid:hover .go{color:var(--indigo-ink)}
+.res:focus-visible{outline:2.5px solid var(--teal); outline-offset:2px}
+.res .ic{flex:none; width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:var(--teal-soft); color:var(--teal-ink)}
+.res.paid .ic{background:var(--indigo-soft); color:var(--indigo-ink)}
+.res .nm{flex:1; font-size:14.5px; font-weight:600}
+.res .go{font-size:13px; color:var(--muted); flex:none; transition:color .2s}
+.topics{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:2px}
+.topics li{margin:0}
+.topic{display:flex; gap:12px; align-items:flex-start; padding:11px 12px; border-radius:var(--r); cursor:pointer; transition:background .15s}
+.topic:hover{background:var(--surface-2)}
+.topic .box{flex:none; width:22px; height:22px; border-radius:7px; border:2px solid var(--border-2); display:grid; place-items:center; margin-top:1px; transition:all .18s}
+.topic.checked .box{background:var(--teal); border-color:var(--teal)}
+.topic .box svg{opacity:0; transition:opacity .15s}
+.topic.checked .box svg{opacity:1}
+.topic .lab{font-size:15px}
+.topic.checked .lab{color:var(--muted); text-decoration:line-through}
+.subhead{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:6px 0 8px}
+
+/* data row */
+.datarow{display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 8px}
+.datarow .btn-ghost{flex:1; min-width:150px}
+
+/* footer */
+.foot{border-top:1px solid var(--border); margin-top:46px; padding:22px 0 40px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap}
+.foot a{color:var(--ink-soft); font-weight:600}
+
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:12px 20px; border-radius:999px; font-size:14px; font-weight:600; box-shadow:var(--shadow-lg); opacity:0; pointer-events:none; transition:all .3s ease; z-index:60}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+.note{font-size:13px; color:var(--muted); margin-top:10px}
+.hidden{display:none !important}
+
+/* mobile readability */
+@media(max-width:560px){
+  main{padding:24px 0 34px}
+  .wrap{padding:0 16px}
+  .hero h1{font-size:30px}
+  .banner{padding:20px 18px}
+  .banner h2{font-size:23px}
+  .card{padding:18px}
+  .stage-h{padding:17px 16px; gap:13px}
+  .stage-body{padding:0 16px 18px}
+  .stage-meta{font-size:12px}
+  .qtext{font-size:21px}
+  .opt{padding:14px 15px}
+  .meter-foot{flex-direction:column; gap:4px; font-size:12.5px}
+  .share-actions .btn{min-width:0}
+}
+
+/* notch safe-area (only applies on devices that report insets; 20px/16px otherwise) */
+@supports (padding: max(0px)){
+  .wrap{padding-left:max(20px,env(safe-area-inset-left)); padding-right:max(20px,env(safe-area-inset-right))}
+  @media(max-width:560px){
+    .wrap{padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right))}
+  }
+}
+
+/* print → Save as PDF */
+@media print{
+  .site-header,.datarow,.share-actions,.qnav,.resume,#toast,.iconbtn,.crumbs,.demo-notice{display:none !important}
+  body{background:#fff; color:#000}
+  .view{animation:none}
+  .card,.banner,.stage,.meter,.achv,.radar-card,.share-card{box-shadow:none !important; border-color:#bbb !important; break-inside:avoid; background:#fff !important}
+  .stage-body{display:block !important}
+  .chev{display:none}
+  a{color:#000; text-decoration:underline}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="13" cy="13" r="12" stroke="var(--indigo)" stroke-width="1.6" opacity=".5"/>
+        <circle cx="13" cy="13" r="8.4" stroke="var(--teal)" stroke-width="1.7" opacity=".8"/>
+        <circle cx="13" cy="13" r="4.4" fill="var(--teal)"/>
+      </svg>
+      <span>AI&nbsp;Learning&nbsp;Journey<br><a class="byline" href="https://www.linkedin.com/in/veerachaitanya/" target="_blank" rel="noopener">Created by Veera Kotha</a></span>
+    </div>
+    <div class="head-right">
+      <span id="hello" class="hello"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap" id="app"></div></main>
+
+<div class="wrap">
+  <footer class="foot">
+    <span>A self-paced tool for assessing, planning, building, and tracking your AI learning — Foundations to Agents.</span>
+    <span>Built with Claude Opus 4.8</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   AI LEARNING JOURNEY — single-file app
+   Data + pure logic + render. No backend, no external API calls.
+   Persistence: localStorage.  Portability: JSON export/import.
+   ============================================================ */
+
+/* ---------- PURE DATA + LOGIC (testable, DOM-free) ---------- */
+//<<PURE
+var SPINE = ["foundations","ml","dl","applied","genai","llm","agentic","multiagent","capstone"];
+
+var STAGES = {
+  foundations:{ n:1, name:"Foundations", tag:"Python + essential math",
+    why:"Code you can read and the math behind models. Everything above is built on this floor — skipping it is the most common reason people stall later.",
+    hours:40, mapNote:"The substrate — it underpins every ring on the map.", rings:[],
+    topics:["Python & core data structures","Linear algebra: vectors & matrices","Probability & statistics","Calculus & gradients (the intuition)"],
+    free:[{nm:"freeCodeCamp — Python",u:"https://www.freecodecamp.org/learn"},{nm:"3Blue1Brown — Essence of Linear Algebra",u:"https://www.3blue1brown.com/"}],
+    paid:[{nm:"Math for ML & Data Science — DeepLearning.AI",u:"https://www.coursera.org/specializations/mathematics-for-machine-learning-and-data-science"}] },
+
+  ml:{ n:2, name:"Machine Learning", tag:"Learning patterns from data",
+    why:"Classic ML is the toolkit everything else extends. You learn how models are trained, evaluated, and where they break — before adding the complexity of neural nets.",
+    hours:50, mapNote:"Lights up the ML ring.", rings:["ml"],
+    topics:["Supervised vs unsupervised learning","Regression & classification","Trees, SVMs, k-means","Evaluation, over- & under-fitting"],
+    free:[{nm:"Google — Machine Learning Crash Course",u:"https://developers.google.com/machine-learning/crash-course"},{nm:"Kaggle Learn",u:"https://www.kaggle.com/learn"}],
+    paid:[{nm:"Machine Learning Specialization — Andrew Ng",u:"https://www.coursera.org/specializations/machine-learning-introduction"}] },
+
+  dl:{ n:3, name:"Deep Learning", tag:"Neural networks & one framework",
+    why:"Neural nets learn their own features. This is the engine behind modern AI — get hands-on with one framework rather than collecting theory.",
+    hours:60, mapNote:"Lights up the Deep Learning ring.", rings:["dl"],
+    topics:["Neurons, layers & activations","Backpropagation & optimisation","CNNs & sequence models","Pick one framework (PyTorch or TensorFlow)"],
+    free:[{nm:"fast.ai — Practical Deep Learning",u:"https://course.fast.ai/"},{nm:"PyTorch — Official Tutorials",u:"https://pytorch.org/tutorials/"}],
+    paid:[{nm:"Deep Learning Specialization — DeepLearning.AI",u:"https://www.coursera.org/specializations/deep-learning"}] },
+
+  applied:{ n:4, name:"Narrow / Applied AI", tag:"Vision & language as applications",
+    why:"Before generative models, see AI as task-specific systems — recognising images, understanding text. This grounds the abstractions in things that ship.",
+    hours:45, mapNote:"Lights up the Narrow AI ring.", rings:["narrow"],
+    topics:["Computer vision basics","NLP fundamentals","Transfer learning & fine-tuning","Build & ship one small model"],
+    free:[{nm:"Hugging Face — Computer Vision Course",u:"https://huggingface.co/learn/computer-vision-course"},{nm:"Stanford CS231n (notes)",u:"https://cs231n.stanford.edu/"}],
+    paid:[{nm:"NLP Specialization — DeepLearning.AI",u:"https://www.coursera.org/specializations/natural-language-processing"}] },
+
+  genai:{ n:5, name:"Generative AI", tag:"Models that create + the transformer idea",
+    why:"The shift from recognising to generating. You meet the transformer at an intuition level here so the deep LLM stage isn't a wall.",
+    hours:30, mapNote:"Lights up the Generative AI ring.", rings:["genai"],
+    topics:["Generative vs discriminative models","GANs & diffusion (the idea)","The transformer, intuitively","Embeddings & attention"],
+    free:[{nm:"Hugging Face — Learn hub",u:"https://huggingface.co/learn"},{nm:"Karpathy — Neural Networks: Zero to Hero",u:"https://karpathy.ai/zero-to-hero.html"}],
+    paid:[{nm:"Generative AI with LLMs — DeepLearning.AI & AWS",u:"https://www.coursera.org/learn/generative-ai-with-llms"}] },
+
+  llm:{ n:6, name:"Large Language Models", tag:"Transformers in depth: prompt, RAG, fine-tune",
+    why:"Now the centre of the map. You go from using LLMs to shaping them — prompting well, grounding with retrieval, and fine-tuning when it's worth it.",
+    hours:45, mapNote:"Lights up the core LLMs ring.", rings:["llm"],
+    topics:["Transformer architecture in depth","Prompting & context windows","Retrieval-augmented generation (RAG)","Fine-tuning & evaluation"],
+    free:[{nm:"Hugging Face — LLM Course",u:"https://huggingface.co/learn/llm-course"},{nm:"“Attention Is All You Need” (paper)",u:"https://arxiv.org/abs/1706.03762"}],
+    paid:[{nm:"DeepLearning.AI — Short Courses (prompting, RAG, fine-tuning)",u:"https://www.deeplearning.ai/short-courses/"}] },
+
+  agentic:{ n:7, name:"Agentic AI", tag:"LLMs that use tools and act",
+    why:"An LLM that can call tools, remember, and loop becomes an agent. This is where models stop answering and start doing.",
+    hours:30, mapNote:"Lights up the Agentic AI ring.", rings:["agentic"],
+    topics:["Tool / function calling","Planning patterns (e.g. ReAct)","Memory & retrieval","Build one working single agent"],
+    free:[{nm:"Hugging Face — AI Agents Course",u:"https://huggingface.co/learn/agents-course"},{nm:"LangChain — Documentation",u:"https://python.langchain.com/"}],
+    paid:[{nm:"DeepLearning.AI — Short Courses (agents)",u:"https://www.deeplearning.ai/short-courses/"}] },
+
+  multiagent:{ n:8, name:"Multi-Agent Systems", tag:"Many agents, orchestrated",
+    why:"Real systems split work across specialised agents. You learn orchestration, roles, and hand-offs — and where multi-agent helps versus over-engineers.",
+    hours:25, mapNote:"Lights up the Multi-agent ring.", rings:["multiagent"],
+    topics:["Orchestration patterns","Roles & inter-agent communication","Frameworks: LangGraph, AutoGen, CrewAI","Build one multi-agent workflow"],
+    free:[{nm:"LangGraph (LangChain)",u:"https://www.langchain.com/langgraph"},{nm:"Microsoft — AutoGen",u:"https://microsoft.github.io/autogen/"}],
+    paid:[{nm:"DeepLearning.AI — Short Courses (CrewAI, AutoGen)",u:"https://www.deeplearning.ai/short-courses/"}] },
+
+  capstone:{ n:9, name:"AGI · ASI · Singularity", tag:"A reading capstone, not courses",
+    why:"The outer rings are about where this is heading, not a syllabus. Read the key essays, sit with the alignment and scaling debates, and form your own view.",
+    hours:20, mapNote:"Lights up AGI, ASI & Singularity together.", rings:["agi","asi","singularity"],
+    topics:["Scaling laws & emergence","Alignment & AI safety","The AGI / ASI debate","Reading the frontier (essays, papers)"],
+    free:[{nm:"Dario Amodei — Essays",u:"https://www.darioamodei.com/"},{nm:"Anthropic — Research & safety",u:"https://www.anthropic.com/research"}],
+    paid:[{nm:"AI for Everyone — Andrew Ng (conceptual)",u:"https://www.coursera.org/learn/ai-for-everyone"}] },
+};
+
+/* One concrete, portfolio-worthy build per stage. */
+var PROJECTS = {
+  foundations:"Load a real CSV in pure Python + NumPy: compute summary stats by hand, then plot one distribution.",
+  ml:"Train two classifiers on a Kaggle tabular set (e.g. Titanic); compare them and report precision / recall, not just accuracy.",
+  dl:"Build and train a small neural net in PyTorch on Fashion-MNIST; plot the loss and accuracy curves.",
+  applied:"Fine-tune a pretrained image or text model on a small custom dataset and ship it as a simple demo.",
+  genai:"Follow Karpathy's nanoGPT to build a tiny transformer and generate text from a corpus you choose.",
+  llm:"Build a RAG app over your own documents: chunk, embed, retrieve, and answer with citations.",
+  agentic:"Build a single agent that uses 2–3 tools (search + calculator + file reader) to finish a multi-step task.",
+  multiagent:"Orchestrate a researcher → writer → reviewer workflow with LangGraph or CrewAI.",
+  capstone:"Write a 1,000-word position piece on AGI timelines and alignment, citing at least three primary sources."
+};
+
+/* Roles this path can lead to, and the stages each leans on. */
+var ROLES = [
+  {name:"AI Product Manager", needs:["ml","llm","agentic"], blurb:"Shape AI products. Literacy across the stack matters more than deep coding."},
+  {name:"Prompt / LLM Engineer", needs:["genai","llm","agentic"], blurb:"Design prompts, RAG and LLM features that ship."},
+  {name:"Machine Learning Engineer", needs:["foundations","ml","dl","applied"], blurb:"Train, evaluate and deploy models in production."},
+  {name:"AI Engineer", needs:["ml","llm","agentic","multiagent"], blurb:"Build LLM-powered apps and agent systems end to end."},
+  {name:"Applied Researcher / Frontier", needs:["dl","llm","capstone"], blurb:"Push capabilities and safety at the edge of the field."}
+];
+
+/* Concentric map, outer→inner. Outer = conceptual (indigo), inner = technical (teal). */
+var RINGS = [
+  {id:"singularity", label:"Singularity", c:"#475569"},
+  {id:"asi",         label:"ASI",         c:"#3F4E78"},
+  {id:"agi",         label:"AGI",         c:"#41508F"},
+  {id:"multiagent",  label:"Multi-agent", c:"#3E62A6"},
+  {id:"agentic",     label:"Agentic AI",  c:"#2F86A8"},
+  {id:"narrow",      label:"Narrow AI",   c:"#1F9C9A"},
+  {id:"ml",          label:"ML",          c:"#129287"},
+  {id:"dl",          label:"DL",          c:"#0E8C7F"},
+  {id:"genai",       label:"Gen AI",      c:"#15A083"},
+  {id:"llm",         label:"LLMs",        c:"#1FC2A6", core:true},
+];
+
+/* Adaptive question bank. lvl: 1 basic · 2 mid · 3 advanced. a = correct index. */
+var BANK = {
+  foundations:[
+    {lvl:1,q:"In Python, which structure stores ordered, changeable items?",o:["tuple","list","set","frozenset"],a:1},
+    {lvl:2,q:"Multiplying a matrix by a vector mainly does what?",o:["Sorts the vector","Applies a linear transformation","Removes duplicates","Normalises to 0–1"],a:1},
+    {lvl:3,q:"The gradient of a function points in the direction of…",o:["Steepest increase","Zero curvature","The global minimum","Lowest variance"],a:0},
+  ],
+  ml:[
+    {lvl:1,q:"Predicting a house price from its features is an example of…",o:["Clustering","Regression","Dimensionality reduction","Reinforcement learning"],a:1},
+    {lvl:2,q:"A model nails training data but fails on new data. This is…",o:["Underfitting","Overfitting","Regularisation","Normalisation"],a:1},
+    {lvl:3,q:"For a heavily imbalanced classification problem, the best metric is usually…",o:["Plain accuracy","Precision / recall (or F1)","Mean squared error","R²"],a:1},
+  ],
+  dl:[
+    {lvl:1,q:"What does an activation function add to a neural network?",o:["More memory","Non-linearity","Faster I/O","Data cleaning"],a:1},
+    {lvl:2,q:"Backpropagation is the algorithm used to…",o:["Load the dataset","Compute gradients to update weights","Pick the learning rate automatically","Split train/test data"],a:1},
+    {lvl:3,q:"Which technique most directly reduces overfitting in a neural net?",o:["Dropout","Raising the learning rate","Removing the validation set","Only using larger batches"],a:0},
+  ],
+  applied:[
+    {lvl:1,q:"Convolutional neural networks are most associated with…",o:["Tabular spreadsheets","Images","Audio compression","Databases"],a:1},
+    {lvl:2,q:"Using a pretrained model and adapting it to a new task is called…",o:["Transfer learning","Gradient clipping","Tokenisation","Cross-validation"],a:0},
+    {lvl:3,q:"In NLP, tokenization is the step that…",o:["Splits text into units a model can process","Translates between languages","Compresses the model","Labels parts of speech only"],a:0},
+  ],
+  genai:[
+    {lvl:1,q:"The transformer's key mechanism is…",o:["Convolution","Attention","Recursion only","Bagging"],a:1},
+    {lvl:2,q:"An embedding represents a word or item as…",o:["A single integer ID","A vector capturing meaning","A compressed image","A SQL row"],a:1},
+    {lvl:3,q:"Diffusion models generate images by…",o:["Iteratively denoising random noise","Cropping training images","Querying a database","Running only a GAN discriminator"],a:0},
+  ],
+  llm:[
+    {lvl:1,q:"In an LLM, a 'token' is roughly…",o:["A user account","A chunk of text (word/sub-word)","A GPU","A safety filter"],a:1},
+    {lvl:2,q:"RAG improves an LLM answer mainly by…",o:["Training a bigger model","Retrieving relevant external context at query time","Lowering the temperature","Adding more layers"],a:1},
+    {lvl:3,q:"Fine-tuning differs from prompting because it…",o:["Updates the model's weights on new data","Only changes the system prompt","Requires no data at all","Runs at inference with no training"],a:0},
+  ],
+  agentic:[
+    {lvl:1,q:"What turns an LLM into an 'agent'?",o:["A bigger context window","The ability to use tools and take actions in a loop","A nicer UI","More training data"],a:1},
+    {lvl:2,q:"Tool / function calling lets a model…",o:["Invoke external functions with structured arguments","Train itself overnight","Encrypt its own outputs","Render images natively"],a:0},
+    {lvl:3,q:"In the ReAct pattern, the model interleaves…",o:["Reading and writing files","Reasoning steps and actions","Random and greedy sampling","Encoding and decoding"],a:1},
+  ],
+  multiagent:[
+    {lvl:1,q:"A multi-agent system is most useful when…",o:["The task is a single simple lookup","Work can be split across specialised roles","You only have one prompt","You want lower latency at any cost"],a:1},
+    {lvl:2,q:"Which of these is a multi-agent orchestration framework?",o:["NumPy","LangGraph","Matplotlib","SQLite"],a:1},
+    {lvl:3,q:"A common failure mode in multi-agent systems is…",o:["Errors compounding across agents","Using too little compute","Making fewer API calls","Outputs becoming deterministic"],a:0},
+  ],
+};
+
+/* slots: [stageId, count]. Total = 10. Questions are picked by level for adaptivity. */
+var SLOTS = [["foundations",1],["ml",2],["dl",1],["applied",1],["genai",1],["llm",2],["agentic",1],["multiagent",1]];
+
+function lvlMap(code,math,prior){
+  var c={none:0,some:1,comfortable:2,pro:3}[code];
+  var m={uneasy:0,ok:1,comfortable:2,strong:3}[math];
+  var p={none:0,dabbled:1,projects:2,pro:3}[prior];
+  var base=Math.round((c+m+p*1.2)/3.2);
+  base=Math.max(1,Math.min(3,base));
+  return {c:c,m:m,p:p,base:base};
+}
+
+/* Build a 10-question quiz adapted to background. Picks questions by nearest level so
+   different backgrounds genuinely get different questions. Deterministic. */
+function buildQuiz(bg){
+  var base=lvlMap(bg.code,bg.math,bg.prior).base;
+  var quiz=[];
+  SLOTS.forEach(function(s){
+    var stage=s[0], count=s[1];
+    var pool=BANK[stage].slice().sort(function(a,b){
+      return (Math.abs(a.lvl-base)-Math.abs(b.lvl-base)) || (a.lvl-b.lvl);
+    });
+    for(var k=0;k<count && k<pool.length;k++){
+      var it=pool[k];
+      quiz.push({stage:stage,q:it.q,o:it.o,a:it.a,lvl:it.lvl});
+    }
+  });
+  return quiz;
+}
+
+/* ---- Adaptive (CAT) engine: difficulty adjusts after every answer ---- */
+/* The fixed stage sequence (keeps per-stage coverage for placement + RAG). */
+function expandSlots(){
+  var seq=[]; SLOTS.forEach(function(s){ for(var k=0;k<s[1];k++) seq.push(s[0]); }); return seq;
+}
+/* Running ability level from correctness so far: +1 on correct, -1 on wrong, clamped 1..3. */
+function adaptiveLevel(base, correctness){
+  var lv=base;
+  for(var i=0;i<correctness.length;i++){ lv = correctness[i] ? Math.min(3,lv+1) : Math.max(1,lv-1); }
+  return lv;
+}
+/* Pick the question for a stage nearest the target level, skipping levels already used in that stage. */
+function pickQuestion(stage, level, usedLvls){
+  var pool=BANK[stage].filter(function(it){ return usedLvls.indexOf(it.lvl)===-1; });
+  if(!pool.length) pool=BANK[stage].slice();
+  pool.sort(function(a,b){ return (Math.abs(a.lvl-level)-Math.abs(b.lvl-level)) || (a.lvl-b.lvl); });
+  var it=pool[0];
+  return {stage:stage,q:it.q,o:it.o,a:it.a,lvl:it.lvl};
+}
+
+/* Score answers -> per-stage {c,t}. answers: index map by question position. */
+function scoreQuiz(quiz,answers){
+  var by={};
+  quiz.forEach(function(qq,i){
+    var s=qq.stage; if(!by[s]) by[s]={c:0,t:0};
+    by[s].t++;
+    if(answers[i]===qq.a) by[s].c++;
+  });
+  return by;
+}
+
+/* Placement: first non-mastered stage in spine order; foundations floor if no code/math. */
+function placeUser(by,bg){
+  var THRESH=0.6;
+  var lv=lvlMap(bg.code,bg.math,bg.prior);
+  var order=["foundations","ml","dl","applied","genai","llm","agentic","multiagent"];
+  var gaps=[];
+  order.forEach(function(s){
+    var r=by[s]; if(r&&r.t>0 && (r.c/r.t)<THRESH) gaps.push(s);
+  });
+  // hard floor: shaky fundamentals -> start at foundations regardless
+  if((lv.c===0||lv.m===0)){
+    if(gaps.indexOf("foundations")===-1 && (!by.foundations || by.foundations.c/by.foundations.t<0.85)) gaps.unshift("foundations");
+  }
+  var placement=null;
+  for(var i=0;i<order.length;i++){ if(gaps.indexOf(order[i])!==-1){ placement=order[i]; break; } }
+  if(!placement) placement="capstone"; // everything mastered -> frontier reading
+  return {placement:placement,gaps:gaps};
+}
+
+function weeksFor(hours,weekly){ weekly=weekly||6; return Math.max(1,Math.ceil(hours/weekly)); }
+
+function pathFrom(placement){
+  var i=SPINE.indexOf(placement); if(i<0)i=0;
+  return SPINE.slice(i);
+}
+
+/* No-quiz suggestion: estimate a starting stage from background alone. Conservative. */
+function placeFromBackground(bg){
+  var L=lvlMap(bg.code,bg.math,bg.prior);
+  if(L.c===0 || L.m===0) return "foundations";        // can't code or shaky math -> start at the floor
+  var score=L.c+L.m+L.p, idx;
+  if(score<=2) idx=0;        // foundations
+  else if(score<=4) idx=1;   // ml
+  else if(score<=6) idx=2;   // dl
+  else if(score<=7) idx=3;   // applied
+  else if(score<=8) idx=4;   // genai
+  else idx=5;                // llm
+  // never jump ahead of actual AI exposure
+  if(L.p===0) idx=Math.min(idx,1);        // no AI background -> at most ML
+  else if(L.p===1) idx=Math.min(idx,2);   // dabbled -> at most DL
+  else if(L.p===2) idx=Math.min(idx,4);   // courses/projects -> at most GenAI
+  return SPINE[idx];
+}
+
+/* RAG status for an assessed stage from its {c,t} score. */
+function ragOf(r){
+  if(!r || !r.t) return "na";
+  var ratio=r.c/r.t;
+  if(ratio>=0.7) return "g";
+  if(ratio>=0.4) return "a";
+  return "r";
+}
+
+/* A single personalized recommendation sentence from background (+ quiz scores if present). */
+function personalNote(bg,by){
+  var L=lvlMap(bg.code,bg.math,bg.prior);
+  var codeStrong=L.c>=2, mathWeak=L.m<=1, codeWeak=L.c<=1;
+  // prefer evidence from the quiz when we have it
+  if(by){
+    var fW=ragOf(by.foundations), mW=ragOf(by.ml), dW=ragOf(by.dl);
+    if(fW==="r"||fW==="a") return "Your answers indicate the fundamentals could use reinforcement — a focused 2–3 weeks on Foundations now pays back across every later stage.";
+    if(mW==="r"||mW==="a") return "Your basics are in place, but classic ML is thin. Reinforce Machine Learning — especially evaluation — before moving into deep learning.";
+    if(dW==="r"||dW==="a") return "Foundations and ML look solid. Deep Learning is the right focus for your next few weeks.";
+    return "A strong result across the board. You can move quickly and lean into the applied and LLM stages.";
+  }
+  // no quiz: reason from background alone
+  if(codeStrong && mathWeak) return "You clearly code well, but the underlying math is lighter — give the statistics and linear-algebra parts of Foundations about two weeks first.";
+  if(codeWeak) return "Begin with the Python and math in Foundations. A few weeks here makes every later stage considerably easier.";
+  if(L.p>=2) return "You have real ML experience — move briskly through the early stages and concentrate where a full assessment would place you.";
+  return "Build momentum early: choose a free or paid track per stage, complete one sub-topic at a time, and let the map fill in.";
+}
+//PURE>>
+
+/* ---------- STATE + PERSISTENCE ---------- */
+var KEY="aljourney_v1";
+var state=null;
+
+function blankState(){
+  return {v:1, name:"", weekly:6, bg:{edu:"",code:"",math:"",prior:""},
+    view:"welcome", assessed:false, placement:null, gaps:[], reachedPath:false, scoreBy:null, badges:{},
+    quiz:[], answers:{}, qIndex:0, progress:{}, theme:null,
+    quizSeq:[], quizQ:[], quizBase:1, _newBadge:null, _demo:false,
+    createdAt:Date.now(), updatedAt:Date.now()};
+}
+function ensureProgress(){
+  if(!state.badges) state.badges={};
+  SPINE.forEach(function(s){
+    if(!state.progress[s]) state.progress[s]={track:"free",done:false,topics:{}};
+  });
+}
+function save(){
+  if(!state) return;
+  state.updatedAt=Date.now();
+  try{ localStorage.setItem(KEY,JSON.stringify(state)); }
+  catch(e){ /* preview sandboxes may block storage; app still works for the session */ }
+}
+function load(){
+  var raw=null;
+  try{ raw=localStorage.getItem(KEY); }catch(e){}
+  if(raw){
+    try{ var s=JSON.parse(raw); if(s&&s.v===1){ state=s; } }catch(e){}
+  }
+  if(!state) state=blankState();
+  if(state.theme==null){
+    var prefDark=false;
+    try{ prefDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){}
+    state.theme=prefDark?"dark":"light";
+  }
+  ensureProgress();
+  // Always open on page 1. Saved progress isn't lost — it's offered as a "Resume" on the welcome screen.
+  state.view="welcome";
+}
+
+/* ---------- THEME ---------- */
+var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme",state.theme);
+  document.getElementById("themeIcon").innerHTML = state.theme==="dark"?SUN:MOON;
+  var meta=document.querySelector('meta[name=theme-color]');
+  if(meta) meta.setAttribute("content", state.theme==="dark"?"#0D1413":"#0A6B61");
+}
+document.getElementById("themeBtn").addEventListener("click",function(){
+  state.theme=state.theme==="dark"?"light":"dark"; applyTheme(); save();
+});
+
+/* ---------- HELPERS ---------- */
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function toast(msg){var t=el("toast"); t.textContent=msg; t.classList.remove("celebrate"); t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2200);}
+function toastCelebrate(msg){var t=el("toast"); t.textContent=msg; t.classList.add("show","celebrate"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show","celebrate");},2600);}
+function go(view){ if(view==="path") state.reachedPath=true; state.view=view; save(); render();
+  var app=el("app"); var hh=app&&app.querySelector("h1,h2");
+  if(hh){ hh.setAttribute("tabindex","-1"); try{hh.focus({preventScroll:true});}catch(e){} }
+  window.scrollTo({top:0,behavior:"smooth"}); }
+function CHECK(){return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';}
+
+/* completion computed straight from topics — no dependency on render order */
+function stageDone(sid){
+  var S=STAGES[sid], pr=state.progress[sid], t=S.topics.length;
+  if(!t) return false;
+  for(var k=0;k<t;k++){ if(!pr.topics[k]) return false; }
+  return true;
+}
+
+/* map svg: rings light up when their stage is complete */
+function mapSVG(){
+  var R0=190,Rin=24,step=(R0-Rin)/(RINGS.length-1);
+  var active={};
+  SPINE.forEach(function(s){
+    if(stageDone(s)) (STAGES[s].rings||[]).forEach(function(r){active[r]=true;});
+  });
+  var parts='<svg viewBox="0 0 400 400" role="img" aria-label="The AI map — rings light up as you finish stages">';
+  for(var i=0;i<RINGS.length;i++){
+    var ring=RINGS[i], r=R0-i*step, on=active[ring.id];
+    var op=on?1:0.16, stroke=on?'stroke="#fff" stroke-opacity=".5" stroke-width="1"':'stroke="var(--border-2)" stroke-width="1"';
+    parts+='<circle cx="200" cy="200" r="'+r.toFixed(1)+'" fill="'+ring.c+'" fill-opacity="'+op+'" '+stroke+'/>';
+  }
+  // labels near top of each band
+  for(var j=0;j<RINGS.length;j++){
+    var rg=RINGS[j], rr=R0-j*step, on2=active[rg.id];
+    var ly=rg.core?200:(200-rr+13);
+    var tcol = rg.core? "#06302A" : "#fff";
+    var topac = on2?1:0.55;
+    parts+='<text x="200" y="'+ly.toFixed(1)+'" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="'+(rg.core?15:12.5)+'" fill="'+tcol+'" opacity="'+topac+'" dominant-baseline="'+(rg.core?"middle":"auto")+'">'+rg.label+'</text>';
+  }
+  parts+='</svg>';
+  return parts;
+}
+
+/* Skill radar across the eight assessed areas (uses quiz scores). */
+function radarSVG(by){
+  var axes=["foundations","ml","dl","applied","genai","llm","agentic","multiagent"];
+  var ABBR={foundations:"Found.",ml:"ML",dl:"DL",applied:"Applied",genai:"GenAI",llm:"LLMs",agentic:"Agents",multiagent:"Multi"};
+  var cx=160,cy=152,R=92,n=axes.length;
+  function pt(i,rad){var a=(-90+i*360/n)*Math.PI/180;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)];}
+  var s='<svg viewBox="-22 -10 364 322" role="img" aria-label="Your skill radar across the eight areas">';
+  [0.5,1].forEach(function(g){
+    var pts=[];for(var i=0;i<n;i++){var p=pt(i,R*g);pts.push(p[0].toFixed(1)+","+p[1].toFixed(1));}
+    s+='<polygon points="'+pts.join(" ")+'" fill="none" stroke="var(--border-2)" stroke-width="1"/>';
+  });
+  for(var i=0;i<n;i++){var p=pt(i,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--border-2)" stroke-width="1"/>';}
+  var dpts=[],verts=[];
+  for(var i=0;i<n;i++){var rr=(by[axes[i]]&&by[axes[i]].t)?(by[axes[i]].c/by[axes[i]].t):0; var p=pt(i,R*Math.max(0.05,rr)); dpts.push(p[0].toFixed(1)+","+p[1].toFixed(1)); verts.push([p,axes[i]]);}
+  s+='<polygon points="'+dpts.join(" ")+'" fill="var(--teal)" fill-opacity="0.18" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/>';
+  var RAGc={g:"var(--rag-g)",a:"var(--rag-a)",r:"var(--rag-r)",na:"var(--muted)"};
+  verts.forEach(function(v){s+='<circle cx="'+v[0][0].toFixed(1)+'" cy="'+v[0][1].toFixed(1)+'" r="3.6" fill="'+RAGc[ragOf(by[v[1]])]+'"/>';});
+  for(var i=0;i<n;i++){var p=pt(i,R+16); var anchor=Math.abs(p[0]-cx)<6?"middle":(p[0]>cx?"start":"end");
+    s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3.5).toFixed(1)+'" text-anchor="'+anchor+'" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="var(--ink-soft)">'+ABBR[axes[i]]+'</text>';}
+  s+='</svg>';
+  return s;
+}
+
+/* Achievement badges + roles helpers */
+function achievementsStrip(){
+  var earned=SPINE.filter(function(s){return state.badges&&state.badges[s];});
+  if(!earned.length) return '';
+  var chips=earned.map(function(s){return '<span class="badge-chip'+(state._newBadge===s?" pop":"")+'">★ '+STAGES[s].name+'</span>';}).join("");
+  if(pathComplete()) chips+='<span class="badge-chip gold">🏁 Path complete</span>';
+  return '<section class="achv" aria-label="Achievements"><span class="achv-h">Achievements</span><div class="achv-row">'+chips+'</div></section>';
+}
+function pathComplete(){
+  var arr=pathFrom(state.placement||"foundations");
+  return arr.length>0 && arr.every(function(s){return stageDone(s);});
+}
+/* Employability readiness: share of a role's needed stages completed. */
+function readinessFor(role){
+  var done=role.needs.filter(function(s){return stageDone(s);}).length;
+  return {done:done, total:role.needs.length, pct:Math.round(done/role.needs.length*100)};
+}
+function rolesCard(){
+  var items=ROLES.map(function(role){
+    var rd=readinessFor(role);
+    var chips=role.needs.map(function(sid){
+      return '<span class="role-need '+(stageDone(sid)?"done":"")+'">'+STAGES[sid].name+'</span>';
+    }).join("");
+    return '<div class="role">'
+      +'<div class="role-top"><span class="role-name">'+role.name+'</span><span class="role-pct">'+rd.pct+'%</span></div>'
+      +'<div class="role-bar"><i style="width:'+rd.pct+'%"></i></div>'
+      +'<p class="role-blurb">'+role.blurb+'</p><div class="role-needs">'+chips+'</div></div>';
+  }).join("");
+  return '<section class="card" style="margin-top:22px" aria-labelledby="rolesH">'
+    +'<span class="eyebrow">Where this can take you</span>'
+    +'<h2 id="rolesH" style="font-size:22px;margin:8px 0 4px">Role readiness</h2>'
+    +'<p style="color:var(--ink-soft);font-size:14.5px;max-width:62ch;margin:0 0 16px">Each score is the share of that role\'s key stages you\'ve completed. It climbs as you finish stages.</p>'
+    +'<div class="roles">'+items+'</div></section>';
+}
+/* Best-fit role by readiness, and overall completion across the active path. */
+function topRole(){
+  var best=ROLES[0], bestPct=-1;
+  ROLES.forEach(function(r){ var p=readinessFor(r).pct; if(p>bestPct){bestPct=p; best=r;} });
+  return {name:best.name, pct:bestPct};
+}
+function overallPct(){
+  var order=pathFrom(state.placement||"foundations"), tot=0, done=0;
+  order.forEach(function(s){ var t=STAGES[s].topics.length, pr=state.progress[s].topics; tot+=t; for(var k=0;k<t;k++) if(pr[k]) done++; });
+  return {pct: tot?Math.round(done/tot*100):0, total:order.length, doneStages: order.filter(function(s){return stageDone(s);}).length};
+}
+/* A short, LinkedIn-ready summary line. */
+function shareText(){
+  var p=state.placement||"foundations", S=STAGES[p], fin=finishEstimate(p);
+  var arr=pathFrom(p);
+  if(pathComplete()){
+    return "I completed my AI learning roadmap — fundamentals, machine learning, deep learning, LLMs, agents and multi-agent systems. Mapped my level and tracked every stage to the finish. #AI #LearningInPublic";
+  }
+  return "I mapped where I stand in AI and built a personalized learning path: starting at Stage "+S.n+" ("+S.name+"), about "+state.weekly+" hrs/week, targeting "+fin.label+". "+arr.length+" stages from here out to the frontier. #AI #LearningInPublic";
+}
+/* Visual, screenshot-friendly scorecard + share actions. */
+function reportCard(){
+  var complete=pathComplete();
+  var p=state.placement||"foundations", S=STAGES[p], fin=finishEstimate(p);
+  var ov=overallPct(), tr=topRole();
+  var nm=esc(state.name||"Your");
+  var d=new Date(), MM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function stat(lab,val){ return '<div class="rc-stat"><span class="rc-val">'+val+'</span><span class="rc-lab">'+lab+'</span></div>'; }
+  return '<section class="card share-card report-card" aria-labelledby="shareH" style="margin-bottom:22px">'
+    +'<div class="rc-head"><div><span class="eyebrow">'+(complete?"Finish line":"Your AI journey")+'</span>'
+      +'<h2 id="shareH" class="rc-title">AI Journey Report Card</h2></div>'
+      +'<div class="rc-meta">'+nm+' · '+MM[d.getMonth()]+' '+d.getFullYear()+'</div></div>'
+    +'<div class="rc-grid">'
+      + stat(complete?"Status":"Starting point", complete?"Complete 🏁":("Stage "+S.n+" · "+esc(S.name)))
+      + stat("Overall progress", ov.pct+'%')
+      + stat("Target finish", complete?"Done":fin.label)
+      + stat("Weekly pace", '~'+state.weekly+'h')
+      + stat("Stages complete", ov.doneStages+'/'+ov.total)
+      + stat("Top role fit", esc(tr.name)+' · '+tr.pct+'%')
+    +'</div>'
+    +'<blockquote class="share-quote">'+esc(shareText())+'</blockquote>'
+    +'<div class="share-actions">'
+      +'<button type="button" class="btn btn-primary" id="bShare">Copy share text</button>'
+      +'<button type="button" class="btn btn-ghost" id="bPlan2">⤓ Plan (.md)</button>'
+      +'<button type="button" class="btn btn-ghost" id="bPrint">🖨 Print / Save as PDF</button>'
+    +'</div>'
+    +'<p class="note" style="margin-top:10px">Screenshot this card to share, or paste the text into a LinkedIn post with your hosted link.</p>'
+  +'</section>';
+}
+function completionBanner(){
+  return '<section class="banner complete" aria-labelledby="resultH">'
+    +'<span class="eyebrow">🏁 Complete</span>'
+    +'<h2 id="resultH">You\'ve completed your AI learning path, '+esc(state.name||"")+'.</h2>'
+    +'<p class="lead" style="margin-top:6px">Every stage done and every ring lit. Share it below, then keep the momentum with the capstone reading and projects of your own.</p>'
+  +'</section>';
+}
+
+/* ---------- DEMO PROFILES (let visitors experience the product instantly) ---------- */
+var DEMOS={
+  beginner:{label:"Complete beginner", name:"Sample · Beginner", weekly:6,
+    bg:{edu:"student",code:"none",math:"uneasy",prior:"none"}, placement:"foundations",
+    scoreBy:{foundations:{c:1,t:1},ml:{c:0,t:2},dl:{c:0,t:1},applied:{c:0,t:1},genai:{c:0,t:1},llm:{c:0,t:2},agentic:{c:0,t:1},multiagent:{c:0,t:1}},
+    done:[]},
+  engineer:{label:"Software engineer", name:"Sample · Engineer", weekly:12,
+    bg:{edu:"tech",code:"pro",math:"ok",prior:"dabbled"}, placement:"dl",
+    scoreBy:{foundations:{c:1,t:1},ml:{c:1,t:2},dl:{c:1,t:1},applied:{c:1,t:1},genai:{c:0,t:1},llm:{c:0,t:2},agentic:{c:0,t:1},multiagent:{c:0,t:1}},
+    done:["dl","applied"]},
+  finance:{label:"Finance / MBA pivoter", name:"Sample · Finance", weekly:6,
+    bg:{edu:"finance",code:"some",math:"strong",prior:"none"}, placement:"ml",
+    scoreBy:{foundations:{c:1,t:1},ml:{c:1,t:2},dl:{c:0,t:1},applied:{c:0,t:1},genai:{c:0,t:1},llm:{c:0,t:2},agentic:{c:0,t:1},multiagent:{c:0,t:1}},
+    done:["foundations"]}
+};
+function loadDemo(key){
+  var d=DEMOS[key]; if(!d) return;
+  state=blankState();
+  state.name=d.name; state.weekly=d.weekly;
+  state.bg={edu:d.bg.edu,code:d.bg.code,math:d.bg.math,prior:d.bg.prior};
+  state.assessed=true; state.scoreBy=d.scoreBy; state.placement=d.placement; state.gaps=[];
+  state.reachedPath=true; state._demo=true;
+  ensureProgress();
+  d.done.forEach(function(sid){ if(state.progress[sid]) STAGES[sid].topics.forEach(function(_,k){ state.progress[sid].topics[k]=true; }); });
+  SPINE.forEach(function(x){ if(state.progress[x]) state.progress[x]._open=false; });
+  if(state.progress[state.placement]) state.progress[state.placement]._open=true;
+  save(); go("path");
+}
+function frameworkStrip(){
+  var chips=SPINE.map(function(s){ return '<li class="fw-step"><span class="fw-n">'+STAGES[s].n+'</span>'+esc(STAGES[s].name)+'</li>'; }).join("");
+  return '<div class="framework"><span class="fw-h">The framework — 9 stages, foundations → frontier</span><ol class="fw-row">'+chips+'</ol></div>';
+}
+function demoStrip(){
+  var cards=Object.keys(DEMOS).map(function(k){
+    var d=DEMOS[k], sub={beginner:"New to code &amp; math · starts at Foundations",engineer:"Codes well, pivoting to ML · mid-path with progress",finance:"Strong analytics, newer to code · early-path"}[k];
+    return '<button type="button" class="demo-card" data-demo="'+k+'"><b>'+d.label+'</b><span>'+sub+'</span></button>';
+  }).join("");
+  return '<aside class="demos" id="demos" aria-label="Sample journeys">'
+    +'<div class="demos-h"><span class="eyebrow">Just exploring?</span>'
+      +'<h2 class="demos-t">See a sample journey instantly</h2>'
+      +'<p class="note" style="margin:4px 0 0">Load a pre-filled profile to explore the full path, skill radar and report card — no form needed.</p></div>'
+    +'<div class="demos-row">'+cards+'</div></aside>';
+}
+function demoBanner(){
+  return '<div class="demo-notice"><span>👀 You\'re viewing a <strong>sample journey</strong>. Progress here isn\'t saved as yours.</span>'
+    +'<button type="button" class="btn btn-primary" id="bExitDemo">Start your own&nbsp;→</button></div>';
+}
+
+/* ---------- VIEWS ---------- */
+function viewWelcome(){
+  var name=esc(state.name), w=state.weekly;
+  var resume = (state.reachedPath && state.name)
+    ? '<div class="resume"><span>Welcome back, '+esc(state.name)+' — your progress is saved.</span>'
+      +'<button class="btn btn-primary" id="bResume">Resume your journey&nbsp;→</button></div>'
+    : '';
+  return '<section class="view" aria-labelledby="welcomeH">'+ resume +'<div class="hero">'
+    +'<div>'
+      +'<span class="eyebrow">Your personalized AI roadmap</span>'
+      +'<h1 id="welcomeH">Find your level, get your path, know your next step.</h1>'
+      +'<p class="lead">Discover where you stand in AI and get a personalized, trackable roadmap — from Foundations to Agents — in under 3 minutes. Everything stays on your device.</p>'
+      +'<ol class="promise" aria-label="How it works">'
+        +'<li><span class="pn">1</span> Find your level</li>'
+        +'<li><span class="pn">2</span> Get your path</li>'
+        +'<li><span class="pn">3</span> Track what to do next</li>'
+      +'</ol>'
+      + frameworkStrip()
+      +'<div class="card stack" style="margin-top:22px">'
+        +'<label class="field"><span class="lab" id="nameLab">What should I call you?</span>'
+          +'<input type="text" id="iName" placeholder="Your first name" value="'+name+'" autocomplete="given-name" maxlength="40" aria-labelledby="nameLab" aria-describedby="nameNote"/></label>'
+        +'<fieldset class="field timeset"><legend class="lab">How much time can you give this each week?</legend>'
+          +'<div class="seg" id="segTime" role="radiogroup" aria-label="Weekly time commitment">'
+            + timeOpt(3,"Casual","~3 hrs / week",w)
+            + timeOpt(6,"Steady","~6 hrs / week",w)
+            + timeOpt(12,"Intensive","~12 hrs / week",w)
+          +'</div>'
+          +'<label class="field" style="margin-top:12px"><span class="lab muted" style="font-weight:500">…or set your own</span>'
+            +'<input type="number" id="iHours" min="1" max="60" step="1" placeholder="hours / week" value="'+(w&&[3,6,12].indexOf(w)<0?w:"")+'" aria-label="Custom hours per week"/></label>'
+        +'</fieldset>'
+        +'<button class="btn btn-primary btn-block" id="bStart">Start &nbsp;→</button>'
+        +'<p class="note" id="nameNote" role="status" aria-live="polite"></p>'
+      +'</div>'
+    +'</div>'
+    +'<div class="mapfig" aria-hidden="false">'+ heroMap() +'</div>'
+    +'</div>'
+    + demoStrip()
+    +'</section>';
+}
+function timeOpt(val,title,sub,cur){
+  return '<button type="button" class="choice" data-time="'+val+'" role="radio" aria-checked="'+(cur===val)+'" aria-pressed="'+(cur===val)+'"><b>'+title+'</b><span>'+sub+'</span></button>';
+}
+function heroMap(){
+  // labelled concentric map for the hero — every layer named, all lit, larger geometry
+  var R0=212,Rin=36,n=RINGS.length,step=(R0-Rin)/(n-1);
+  var s='<svg viewBox="0 0 460 460" role="img" aria-label="The AI map, from LLMs at the core out to the Singularity">';
+  for(var i=0;i<n;i++){var r=R0-i*step;s+='<circle cx="230" cy="230" r="'+r.toFixed(1)+'" fill="'+RINGS[i].c+'" stroke="rgba(255,255,255,.28)" stroke-width="1"/>';}
+  for(var j=0;j<n;j++){
+    var rg=RINGS[j], rr=R0-j*step, core=rg.core;
+    var ly=core?230:(230-rr+15);
+    s+='<text x="230" y="'+ly.toFixed(1)+'" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="'+(core?19:13)+'" fill="'+(core?"#06302A":"#fff")+'" dominant-baseline="'+(core?"middle":"auto")+'">'+rg.label+'</text>';
+  }
+  s+='</svg>';
+  return s;
+}
+
+function viewBackground(){
+  var b=state.bg;
+  return '<section class="view">'
+    + crumbs(1)
+    +'<span class="eyebrow">A quick picture of you</span>'
+    +'<h1 style="font-size:34px;margin:10px 0 8px">A few things about your starting point, '+esc(state.name||"there")+'.</h1>'
+    +'<p class="lead">This shapes how questions are pitched and where your path begins. Four taps.</p>'
+    +'<div class="card stack" style="margin-top:22px">'
+      + pick("What best describes you?","edu",[["student","Student"],["tech","Software / Engineering / Data / Analytics"],["finance","Finance / MBA / CA"],["other","Other"]],b.edu)
+      + pick("Coding experience","code",[["none","None"],["some","Some scripting"],["comfortable","Comfortable"],["pro","Professional dev"]],b.code)
+      + pick("Comfort with math (algebra, stats)","math",[["uneasy","Rusty"],["ok","Okay"],["comfortable","Comfortable"],["strong","Strong"]],b.math)
+      + pick("Prior ML / AI exposure","prior",[["none","None"],["dabbled","Dabbled / read"],["projects","Courses or projects"],["pro","Work in the field"]],b.prior)
+    +'</div>'
+    +'<div class="qnav"><button class="btn btn-ghost" id="bBack">←&nbsp;Back</button>'
+      +'<button class="btn btn-primary" id="bNext" '+(bgComplete()?"":"disabled")+'>Continue&nbsp;→</button></div>'
+    +'</section>';
+}
+function pick(label,key,opts,cur){
+  var h='<div class="field"><span class="lab">'+label+'</span><div class="choices" data-key="'+key+'">';
+  opts.forEach(function(o){ h+='<button class="choice" data-val="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>'; });
+  return h+'</div></div>';
+}
+function bgComplete(){var b=state.bg;return b.edu&&b.code&&b.math&&b.prior;}
+
+function viewFork(){
+  var sug=STAGES[placeFromBackground(state.bg)];
+  return '<section class="view" aria-labelledby="forkH">'
+    + crumbs(2)
+    +'<span class="eyebrow">Two ways forward</span>'
+    +'<h1 id="forkH" style="font-size:34px;margin:10px 0 8px">Find your level, or take the suggested path?</h1>'
+    +'<p class="lead">Both lead to the same trackable roadmap. The assessment just changes where you start and what gets flagged.</p>'
+    +'<div class="fork" style="margin-top:22px">'
+      +'<button type="button" class="card forkcard" id="forkQuiz">'
+        +'<span class="tag">Recommended</span>'
+        +'<span class="h3">Assess me</span>'
+        +'<span class="fork-p">10 adaptive questions, pitched to your background. Places you at the right stage with a clear red / amber / green read on where you stand.</span>'
+        +'<span class="fork-cta btn btn-primary">Take the quiz&nbsp;→</span>'
+      +'</button>'
+      +'<button type="button" class="card alt forkcard" id="forkSkip">'
+        +'<span class="tag">No quiz</span>'
+        +'<span class="h3">Skip — just suggest a start</span>'
+        +'<span class="fork-p">From your background, a sensible place to begin is <strong>Stage '+sug.n+': '+sug.name+'</strong>. You get the full path with that stage highlighted.</span>'
+        +'<span class="fork-cta btn btn-ghost">Use this suggestion&nbsp;→</span>'
+      +'</button>'
+    +'</div>'
+    +'<div class="qnav"><button type="button" class="btn btn-ghost" id="bBack">←&nbsp;Back</button><span></span></div>'
+    +'</section>';
+}
+
+/* Select the question for index i if not already chosen, using difficulty adapted to answers so far. */
+function ensureQuestion(i){
+  if(!state.quizSeq || !state.quizSeq.length){
+    state.quizSeq=expandSlots(); state.quizQ=[]; state.answers={}; state.qIndex=0;
+    state.quizBase=lvlMap(state.bg.code,state.bg.math,state.bg.prior).base;
+  }
+  if(state.quizQ[i]) return;
+  var stage=state.quizSeq[i];
+  var corr=[];
+  for(var j=0;j<i;j++){ if(state.quizQ[j] && state.answers.hasOwnProperty(j)) corr.push(state.answers[j]===state.quizQ[j].a); }
+  var level=adaptiveLevel(state.quizBase, corr);
+  var used=[];
+  for(var j=0;j<state.quizQ.length;j++){ if(state.quizQ[j] && state.quizSeq[j]===stage) used.push(state.quizQ[j].lvl); }
+  state.quizQ[i]=pickQuestion(stage, level, used);
+}
+
+function viewQuiz(){
+  ensureQuestion(state.qIndex);
+  var i=state.qIndex, q=state.quizQ[i], total=state.quizSeq.length;
+  var picked=state.answers.hasOwnProperty(i)?state.answers[i]:null;
+  var keys=["A","B","C","D"];
+  var lvlTag=["","Core","Intermediate","Advanced"][q.lvl]||"";
+  var opts=q.o.map(function(o,k){
+    return '<button type="button" class="opt" data-opt="'+k+'" role="radio" aria-checked="'+(picked===k)+'" aria-pressed="'+(picked===k)+'"><span class="k" aria-hidden="true">'+keys[k]+'</span><span>'+esc(o)+'</span></button>';
+  }).join("");
+  return '<section class="view" aria-labelledby="quizH"><div style="max-width:640px;margin:0 auto">'
+    +'<h1 id="quizH" class="sr-only">Assessment — question '+(i+1)+' of '+total+'</h1>'
+    +'<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+i+'" aria-label="Quiz progress"><i style="width:'+((i/total)*100)+'%"></i></div>'
+    +'<div class="qmeta"><span>Question '+(i+1)+' of '+total+'</span><span class="qstage">'+STAGES[q.stage].name+(lvlTag?' · '+lvlTag:'')+'</span></div>'
+    +'<p class="qtext" id="qtext">'+esc(q.q)+'</p>'
+    +'<div class="opts" role="radiogroup" aria-labelledby="qtext">'+opts+'</div>'
+    +'<div class="qnav">'
+      +'<button type="button" class="btn btn-ghost" id="qPrev">'+(i===0?"←&nbsp;Exit":"←&nbsp;Previous")+'</button>'
+      +'<button type="button" class="btn btn-primary" id="qNext" '+(picked===null?"disabled":"")+'>'+(i===total-1?"See my result":"Next&nbsp;→")+'</button>'
+    +'</div>'
+    +'<p class="note center">No grades shown — this only decides where you start.</p>'
+    +'</div></section>';
+}
+
+function viewPath(){
+  var p=state.placement || "foundations", assessed=state.assessed;
+  var pi=SPINE.indexOf(p); if(pi<0)pi=0;
+  var activeOrder=SPINE.slice(pi);
+  var sug = STAGES[p];
+  var banner = pathComplete() ? completionBanner()
+    : assessed ? placementBanner()
+    : '<section class="banner" aria-labelledby="resultH"><span class="eyebrow">Suggested start</span>'
+      +'<h2 id="resultH">From your background, begin around Stage '+sug.n+': '+sug.name+'.</h2>'
+      +'<p class="lead" style="margin-top:6px">You skipped the quiz, so this is a quick estimate. Earlier stages are greyed out as "assumed covered" — open any of them to review.</p>'
+      +'<p class="reco">'+personalNote(state.bg,null)+'</p></section>';
+
+  var radarCard = (assessed && state.scoreBy) ?
+    '<section class="card radar-card" style="margin-bottom:22px" aria-labelledby="radarH">'
+      +'<span class="eyebrow">Your skill radar</span>'
+      +'<h2 id="radarH" style="font-size:22px;margin:8px 0 4px">Strengths and gaps at a glance</h2>'
+      +'<p style="color:var(--ink-soft);font-size:14.5px;margin:0 0 6px">Further from the centre is stronger. Dots are colour-coded red / amber / green.</p>'
+      +'<div class="radar-wrap">'+radarSVG(state.scoreBy)+'</div>'
+    +'</section>' : '';
+
+  var meter = progressMeter(activeOrder, p);
+  var stages = SPINE.map(function(sid,i){
+    var status = i<pi ? "before" : (i===pi ? "start" : "after");
+    return stageCard(sid, status);
+  }).join("");
+
+  return '<section class="view" aria-label="Your AI learning path">'
+    + (state._demo ? demoBanner() : '')
+    + banner
+    + radarCard
+    + reportCard()
+    +'<section class="card" style="margin-bottom:22px" aria-labelledby="mapH">'
+      +'<span class="eyebrow">Why this order</span>'
+      +'<h2 id="mapH" style="font-size:22px;margin:8px 0 8px">The map vs. the route</h2>'
+      +'<p style="color:var(--ink-soft);font-size:15px;max-width:62ch">On the diagram, LLMs sit at the centre and ideas like AGI ring the outside — that\'s the <em>map of the territory</em>, not the order to walk it. You learn from the floor up, and each stage you finish lights up its ring.</p>'
+      +'<div class="maprow" style="margin-top:18px">'
+        +'<div>'+mapSVG()+'</div>'
+        +'<div class="maplegend">'
+          +'<p style="margin:0 0 12px">Two bands, one palette:</p>'
+          +'<span class="key"><span class="dot" style="background:#0E8C7F"></span> Technical layers you build</span>'
+          +'<span class="key"><span class="dot" style="background:#41508F"></span> Conceptual frontier</span>'
+          +'<p class="note" style="margin-top:14px">Foundations is the substrate beneath every ring — finishing it is what makes the rest hold.</p>'
+        +'</div>'
+      +'</div>'
+    +'</section>'
+    + meter
+    + achievementsStrip()
+    +'<section class="stages" aria-label="Learning stages">'+stages+'</section>'
+    + rolesCard()
+    + dataRow()
+    +'</section>';
+}
+
+function placementBanner(){
+  var p=state.placement, S=STAGES[p];
+  var weeks=weeksFor(remainingHours(p),state.weekly);
+  var order=["foundations","ml","dl","applied","genai","llm","agentic","multiagent"];
+  var by=state.scoreBy||{};
+  var items=order.filter(function(s){return by[s]&&by[s].t;}).map(function(s){
+    var st=ragOf(by[s]); var lab={g:"Solid",a:"Shaky",r:"Gap"}[st];
+    return '<div class="rag-item rag-'+st+'"><span class="rag-dot"></span><span class="rag-name">'+STAGES[s].name+'</span><span class="rag-tag">'+lab+'</span></div>';
+  }).join("");
+  return '<div class="banner">'
+    +'<span class="eyebrow">Your placement</span>'
+    +'<h2>Start at Stage '+S.n+': '+S.name+'.</h2>'
+    +'<p class="lead" style="margin-top:6px">Based on your answers and background, this is the first place worth your time. At ~'+state.weekly+' hrs/week, the road from here is about <strong>'+weeks+' weeks</strong>.</p>'
+    +'<div class="rag-head">Where you stand'
+      +'<span class="rag-legend"><span class="k"><i class="rag-dot g"></i>Solid</span><span class="k"><i class="rag-dot a"></i>Shaky</span><span class="k"><i class="rag-dot r"></i>Gap</span></span>'
+    +'</div>'
+    +'<div class="rag">'+items+'</div>'
+    +'<p class="reco">'+personalNote(state.bg,by)+'</p>'
+    +'</div>';
+}
+function remainingHours(from){
+  var arr=pathFrom(from), h=0; arr.forEach(function(s){h+=STAGES[s].hours;}); return h;
+}
+function finishEstimate(from){
+  var weeks=weeksFor(remainingHours(from),state.weekly);
+  var d=new Date(); d.setDate(d.getDate()+weeks*7);
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return {weeks:weeks, label:M[d.getMonth()]+" "+d.getFullYear()};
+}
+
+function progressMeter(order,fromStageId){
+  var tot=0,done=0;
+  order.forEach(function(s){
+    var t=STAGES[s].topics.length, pr=state.progress[s].topics;
+    tot+=t;
+    for(var k=0;k<t;k++) if(pr[k]) done++;
+  });
+  var pct = tot? Math.round((done/tot)*100):0;
+  var fin = finishEstimate(fromStageId||"foundations");
+  return '<section class="meter" aria-label="Overall progress"><div class="top"><span class="eyebrow">Overall progress</span><span class="pct">'+pct+'%</span></div>'
+    +'<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Percent of sub-topics complete"><div class="fill" style="width:'+pct+'%"></div></div>'
+    +'<div class="meter-foot">'
+      +'<span>'+done+' of '+tot+' sub-topics complete across your path.</span>'
+      +'<span class="finish">At ~'+state.weekly+' hrs/week · target finish <b>'+fin.label+'</b> (~'+fin.weeks+' wks)</span>'
+    +'</div></section>';
+}
+
+function stageCard(sid,status){
+  var S=STAGES[sid], pr=state.progress[sid];
+  var open=pr._open;
+  var isStart=status==="start", isBefore=status==="before";
+  var t=S.topics.length, cdone=0; for(var k=0;k<t;k++) if(pr.topics[k]) cdone++;
+  var allDone = stageDone(sid);
+  if(allDone!==pr.done){ pr.done=allDone; }
+  function resList(items,paid){
+    return items.map(function(r){
+      return '<a class="res '+(paid?"paid":"")+'" href="'+r.u+'" target="_blank" rel="noopener" aria-label="Open '+esc(r.nm)+' (opens in a new tab)">'
+        +'<span class="ic">'+(paid?"★":"●")+'</span>'
+        +'<span class="nm">'+esc(r.nm)+'</span>'
+        +'<span class="go">Open ↗</span></a>';
+    }).join("");
+  }
+  var freeRes=resList(S.free,false), paidRes=resList(S.paid,true);
+  var topics=S.topics.map(function(tp,k){
+    var ck=!!pr.topics[k];
+    return '<li><div class="topic '+(ck?"checked":"")+'" data-stage="'+sid+'" data-topic="'+k+'" role="checkbox" aria-checked="'+ck+'" tabindex="0">'
+      +'<span class="box">'+CHECK()+'</span><span class="lab">'+esc(tp)+'</span></div></li>';
+  }).join("");
+  var weeks=weeksFor(S.hours,state.weekly);
+  var badge = isStart ? '<span class="badge now">Start here</span>'
+            : isBefore ? '<span class="badge before">Assumed covered · optional review</span>'
+            : '<span class="badge">'+S.mapNote+'</span>';
+  return '<article class="stage '+(open?"open":"")+' '+(pr.done?"done":"")+' '+(isStart?"now":"")+' '+(isBefore?"before":"")+'" data-stage="'+sid+'">'
+    +'<button type="button" class="stage-h" data-toggle="'+sid+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="body-'+sid+'">'
+      +'<span class="stage-n">'+(pr.done?CHECK():S.n)+'</span>'
+      +'<span class="stage-ttl"><span class="h3">'+S.name+'</span><span class="tg">'+esc(S.tag)+'</span>'
+        + badge
+      +'</span>'
+      +'<span class="stage-meta"><span>'+S.hours+' hrs · ~'+weeks+'w</span><span>'+cdone+'/'+t+' done</span>'
+        +'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>'
+    +'</button>'
+    +'<div class="stage-body" id="body-'+sid+'">'
+      +'<p class="why">'+esc(S.why)+'</p>'
+      +'<h4 class="subhead">Resources — free &amp; paid, side by side</h4>'
+      +'<div class="tracks-grid">'
+        +'<div class="track-col"><div class="track-label free">Free</div><div class="reslist">'+freeRes+'</div></div>'
+        +'<div class="track-col"><div class="track-label paid">Paid</div><div class="reslist">'+paidRes+'</div></div>'
+      +'</div>'
+      +'<h4 class="subhead">Track your sub-topics</h4>'
+      +'<ul class="topics">'+topics+'</ul>'
+      +'<div class="project"><span class="project-h">▶ Build this</span><span class="project-t">'+esc(PROJECTS[sid]||"")+'</span></div>'
+    +'</div>'
+  +'</article>';
+}
+
+function dataRow(){
+  return '<div class="datarow">'
+    +'<button class="btn btn-primary" id="bPlan">⤓ Download my plan (.md)</button>'
+    +'<button class="btn btn-ghost" id="bExport">⤓ Export progress (JSON)</button>'
+    +'<button class="btn btn-ghost" id="bImport">⤒ Import progress</button>'
+    +'<button class="btn btn-ghost" id="bReset">↺ Reset progress</button>'
+    +'<button class="btn btn-ghost" id="bRestart">⟲ Start over from the beginning</button>'
+    +'<input type="file" id="fileImport" accept="application/json,.json" class="hidden" />'
+    +'</div>'
+    +'<p class="note">Progress saves automatically on this device. The plan downloads as Markdown — open it in Notion, Obsidian, or any editor, or print it to PDF.</p>';
+}
+
+function crumbs(step){
+  var labels=["You","Path","Go"];
+  var h='<div class="crumbs" aria-label="Progress through setup">';
+  for(var i=0;i<3;i++){ h+='<i class="'+(i<step?"on":"")+(i===step?" cur":"")+'"></i>'; }
+  return h+'</div>';
+}
+
+/* ---------- RENDER + EVENTS ---------- */
+function render(){
+  var app=el("app"); var v=state.view;
+  if(v==="welcome") app.innerHTML=viewWelcome();
+  else if(v==="background") app.innerHTML=viewBackground();
+  else if(v==="fork") app.innerHTML=viewFork();
+  else if(v==="quiz") app.innerHTML=viewQuiz();
+  else if(v==="path") app.innerHTML=viewPath();
+  else { state.view="welcome"; app.innerHTML=viewWelcome(); }
+  var hello=el("hello");
+  if(hello) hello.innerHTML = (state.name && v!=="welcome") ? 'Welcome, <b>'+esc(state.name)+'</b>!' : '';
+  bind(v);
+}
+
+function bind(v){
+  if(v==="welcome"){
+    var seg=el("segTime"), hrs=el("iHours");
+    seg.addEventListener("click",function(e){var b=e.target.closest("[data-time]");if(!b)return;
+      state.weekly=parseInt(b.dataset.time,10); if(hrs)hrs.value="";
+      [].forEach.call(seg.querySelectorAll(".choice"),function(c){var on=c===b;c.setAttribute("aria-pressed",on);c.setAttribute("aria-checked",on);}); save();});
+    if(hrs)hrs.addEventListener("input",function(){var n=parseInt(hrs.value,10);
+      if(n>0){state.weekly=Math.min(60,n);[].forEach.call(seg.querySelectorAll(".choice"),function(c){c.setAttribute("aria-pressed","false");c.setAttribute("aria-checked","false");});}});
+    el("iName").addEventListener("input",function(e){state.name=e.target.value.trim();});
+    el("bStart").addEventListener("click",function(){
+      var nm=el("iName").value.trim();
+      if(!nm){ el("nameNote").textContent="Please enter your name to generate a personalized path."; el("iName").focus(); return; }
+      state.name=nm; save(); go("background");
+    });
+    el("iName").addEventListener("keydown",function(e){if(e.key==="Enter")el("bStart").click();});
+    var rb=el("bResume"); if(rb) rb.addEventListener("click",function(){ go("path"); });
+    [].forEach.call(document.querySelectorAll(".demo-card"),function(b){
+      b.addEventListener("click",function(){
+        var hasReal = state.reachedPath && !state._demo;
+        if(hasReal && !window.confirm("Load a sample journey? This replaces your current progress in view (you can start your own again anytime).")) return;
+        loadDemo(b.dataset.demo);
+      });
+    });
+  }
+
+  if(v==="background"){
+    [].forEach.call(document.querySelectorAll(".choices"),function(grp){
+      grp.addEventListener("click",function(e){var b=e.target.closest("[data-val]");if(!b)return;
+        state.bg[grp.dataset.key]=b.dataset.val;
+        [].forEach.call(grp.querySelectorAll(".choice"),function(c){c.setAttribute("aria-pressed",c===b);});
+        el("bNext").disabled=!bgComplete(); save();});
+    });
+    el("bBack").addEventListener("click",function(){go("welcome");});
+    el("bNext").addEventListener("click",function(){ if(bgComplete()){ state.quizSeq=[]; state.quizQ=[]; state.answers={}; state.qIndex=0; go("fork"); } });
+  }
+
+  if(v==="fork"){
+    var fq=el("forkQuiz"), fs=el("forkSkip");
+    function startQuiz(){
+      state.assessed=true;
+      state.quizSeq=expandSlots(); state.quizQ=[]; state.answers={}; state.qIndex=0;
+      state.quizBase=lvlMap(state.bg.code,state.bg.math,state.bg.prior).base;
+      save(); go("quiz");
+    }
+    function skip(){
+      state.assessed=false; state.scoreBy=null; state.gaps=[];
+      state.placement=placeFromBackground(state.bg);
+      SPINE.forEach(function(s){ state.progress[s]._open=false; });
+      if(state.progress[state.placement]) state.progress[state.placement]._open=true;
+      save(); go("path");
+    }
+    fq.addEventListener("click",startQuiz);
+    fs.addEventListener("click",skip);
+    el("bBack").addEventListener("click",function(){go("background");});
+  }
+
+  if(v==="quiz"){
+    [].forEach.call(document.querySelectorAll(".opt"),function(o){
+      o.addEventListener("click",function(){
+        state.answers[state.qIndex]=parseInt(o.dataset.opt,10);
+        [].forEach.call(document.querySelectorAll(".opt"),function(x){var on=x===o;x.setAttribute("aria-pressed",on);x.setAttribute("aria-checked",on);});
+        el("qNext").disabled=false; save();
+      });
+    });
+    el("qPrev").addEventListener("click",function(){
+      if(state.qIndex===0){ go("fork"); } else { state.qIndex--; save(); render(); }
+    });
+    el("qNext").addEventListener("click",function(){
+      if(!state.answers.hasOwnProperty(state.qIndex)) return;
+      if(state.qIndex<state.quizSeq.length-1){ state.qIndex++; save(); render(); }
+      else{
+        var by=scoreQuiz(state.quizQ,state.answers);
+        var res=placeUser(by,state.bg);
+        state.placement=res.placement; state.gaps=res.gaps; state.scoreBy=by;
+        // auto-open the start stage
+        SPINE.forEach(function(s){ state.progress[s]._open=false; });
+        if(state.progress[state.placement]) state.progress[state.placement]._open=true;
+        save(); go("path");
+      }
+    });
+  }
+
+  if(v==="path"){
+    var app=el("app");
+    // toggle stage open/close
+    [].forEach.call(app.querySelectorAll("[data-toggle]"),function(h){
+      h.addEventListener("click",function(){
+        var sid=h.dataset.toggle; var open=!state.progress[sid]._open; state.progress[sid]._open=open; save();
+        h.closest(".stage").classList.toggle("open",open);
+        h.setAttribute("aria-expanded", open?"true":"false");
+      });
+    });
+    // topic checkboxes
+    function toggleTopic(t){
+      var sid=t.dataset.stage,k=t.dataset.topic;
+      var wasDone=stageDone(sid);
+      state.progress[sid].topics[k]=!state.progress[sid].topics[k];
+      var nowDone=stageDone(sid);
+      var celebrate=false;
+      if(nowDone && !wasDone){
+        if(!state.badges[sid]) state.badges[sid]=Date.now();
+        state._newBadge=sid; celebrate=true;
+        var arr=pathFrom(state.placement||"foundations");
+        var pathAll = arr.every(function(s){return stageDone(s);});
+        toastCelebrate(pathAll?"🏁 Path complete — incredible work!":"🎉 "+STAGES[sid].name+" complete · ring lit");
+      } else if(!nowDone && wasDone){
+        if(state.badges[sid]) delete state.badges[sid];   // un-completing a stage removes its badge
+      }
+      save(); render();
+      if(celebrate){ state._newBadge=null; }   // one-shot: animation already rendered
+      var nt=document.querySelector('.topic[data-stage="'+sid+'"][data-topic="'+k+'"]');
+      if(nt){ try{nt.focus({preventScroll:true});}catch(e){nt.focus();} }
+    }
+    [].forEach.call(app.querySelectorAll(".topic"),function(t){
+      t.addEventListener("click",function(){toggleTopic(t);});
+      t.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();toggleTopic(t);}});
+    });
+    // share + data row
+    var bExit=el("bExitDemo"); if(bExit) bExit.addEventListener("click",function(){ state=blankState(); save(); go("welcome"); });
+    var bShare=el("bShare"); if(bShare) bShare.addEventListener("click",doShare);
+    var bPlan2=el("bPlan2"); if(bPlan2) bPlan2.addEventListener("click",doPlan);
+    var bPrint=el("bPrint"); if(bPrint) bPrint.addEventListener("click",function(){ try{window.print();}catch(e){} });
+    el("bPlan").addEventListener("click",doPlan);
+    el("bExport").addEventListener("click",doExport);
+    el("bImport").addEventListener("click",function(){el("fileImport").click();});
+    el("fileImport").addEventListener("change",doImport);
+    el("bReset").addEventListener("click",function(){
+      if(confirm("Reset all your check-marks? Your name and placement stay; only progress clears.")){
+        SPINE.forEach(function(s){state.progress[s].topics={};state.progress[s].done=false;});
+        save(); render(); toast("Progress reset");
+      }
+    });
+    el("bRestart").addEventListener("click",function(){
+      if(confirm("Start over from the very beginning? This clears your name, answers, and all progress on this device.")){
+        var t=state.theme; state=blankState(); state.theme=t; ensureProgress(); save(); applyTheme(); go("welcome"); toast("Starting fresh");
+      }
+    });
+  }
+}
+
+/* ---------- EXPORT / IMPORT ---------- */
+function doExport(){
+  try{
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    var url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download="ai-learning-journey-"+(state.name||"progress").toLowerCase().replace(/\s+/g,"-")+".json";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    toast("Progress exported");
+  }catch(e){ toast("Export failed"); }
+}
+function doShare(){
+  var text=shareText();
+  function done(){ toast("Share text copied"); }
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly","");
+      ta.style.position="absolute"; ta.style.left="-9999px"; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove(); done();
+    }catch(e){ toast("Copy failed — select the text manually"); }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); }
+    else fallback();
+  }catch(e){ fallback(); }
+}
+function mdSafe(s){ return String(s||"").replace(/[\[\]\(\)#*_`~>|\\]/g,"").replace(/\s+/g," ").trim(); }
+function doPlan(){
+  try{
+    var p=state.placement||"foundations", pi=SPINE.indexOf(p); if(pi<0)pi=0;
+    var fin=finishEstimate(p), by=state.scoreBy;
+    var nm=mdSafe(state.name)||"My";
+    var L=[];
+    L.push("# AI Learning Journey — "+nm+" plan");
+    L.push("");
+    L.push("- **Commitment:** ~"+state.weekly+" hrs/week");
+    L.push("- **Recommended start:** Stage "+STAGES[p].n+" — "+STAGES[p].name+(state.assessed?" (from assessment)":" (suggested from background)"));
+    L.push("- **Target finish:** ~"+fin.label+" (~"+fin.weeks+" weeks at this pace)");
+    L.push("- **Recommendation:** "+personalNote(state.bg, state.assessed?by:null));
+    L.push("");
+    if(state.assessed && by){
+      L.push("## Where you stand");
+      ["foundations","ml","dl","applied","genai","llm","agentic","multiagent"].forEach(function(s){
+        if(by[s]&&by[s].t){ var lab={g:"Solid",a:"Shaky",r:"Gap"}[ragOf(by[s])]; L.push("- "+STAGES[s].name+": **"+lab+"**"); }
+      });
+      L.push("");
+    }
+    L.push("## Your path");
+    SPINE.forEach(function(s,i){
+      var S=STAGES[s], tag = i<pi?" _(assumed covered — optional review)_":(i===pi?" _(start here)_":"");
+      L.push("");
+      L.push("### Stage "+S.n+" — "+S.name+tag);
+      L.push("*"+S.tag+" · ~"+S.hours+" hrs · ~"+weeksFor(S.hours,state.weekly)+" weeks*");
+      L.push("");
+      L.push(S.why);
+      L.push("");
+      L.push("**Sub-topics:**");
+      S.topics.forEach(function(tp,k){ L.push("- ["+(state.progress[s].topics[k]?"x":" ")+"] "+tp); });
+      L.push("");
+      L.push("**Build this:** "+(PROJECTS[s]||""));
+      L.push("");
+      L.push("**Free:** "+S.free.map(function(r){return r.nm+" ("+r.u+")";}).join(" · "));
+      L.push("**Paid:** "+S.paid.map(function(r){return r.nm+" ("+r.u+")";}).join(" · "));
+    });
+    L.push("");
+    L.push("## Roles this path can lead to");
+    ROLES.forEach(function(role){ L.push("- **"+role.name+"** — "+role.blurb+" (leans on: "+role.needs.map(function(n){return STAGES[n].name;}).join(", ")+")"); });
+    L.push("");
+    L.push("---");
+    L.push("Created by Veera Kotha · Built with Claude Opus 4.8");
+    var blob=new Blob([L.join("\n")],{type:"text/markdown"});
+    var url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download="ai-learning-plan-"+(nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"my")+".md";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    toast("Plan downloaded");
+  }catch(e){ toast("Couldn't build the plan"); }
+}
+function doImport(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var s=JSON.parse(r.result);
+      if(!s||s.v!==1||!s.progress) throw new Error("bad");
+      state=s; ensureProgress(); state.reachedPath=true; state.view="path"; applyTheme(); save(); render();
+      toast("Progress imported");
+    }catch(err){ toast("Invalid file format. Please upload a valid JSON export."); }
+  };
+  r.readAsText(f);
+  e.target.value="";
+}
+
+/* ---------- BOOT ---------- */
+load(); applyTheme(); render();
+
+/* ---------- SELF-CHECK (logs only; non-blocking) ---------- */
+(function selfCheck(){
+  try{
+    var logs=[];
+    // beginner -> foundations floor
+    var bgB={edu:"student",code:"none",math:"uneasy",prior:"none"};
+    var qB=buildQuiz(bgB);
+    logs.push("quiz length "+qB.length+" (expect 10): "+(qB.length===10?"OK":"FAIL"));
+    var allWrong={}; qB.forEach(function(q,i){allWrong[i]=(q.a+1)%4;});
+    var rB=placeUser(scoreQuiz(qB,allWrong),bgB);
+    logs.push("beginner+all wrong -> "+rB.placement+" (expect foundations): "+(rB.placement==="foundations"?"OK":"FAIL"));
+    // advanced + all correct -> capstone
+    var bgA={edu:"swe",code:"pro",math:"strong",prior:"pro"};
+    var qA=buildQuiz(bgA); var allRight={}; qA.forEach(function(q,i){allRight[i]=q.a;});
+    var rA=placeUser(scoreQuiz(qA,allRight),bgA);
+    logs.push("advanced+all right -> "+rA.placement+" (expect capstone): "+(rA.placement==="capstone"?"OK":"FAIL"));
+    // mid placement: intermediate, fail from dl onward
+    var bgM={edu:"data",code:"comfortable",math:"comfortable",prior:"projects"};
+    var qM=buildQuiz(bgM); var ans={};
+    qM.forEach(function(q,i){ var early=(q.stage==="foundations"||q.stage==="ml"); ans[i]=early?q.a:(q.a+1)%4; });
+    var rM=placeUser(scoreQuiz(qM,ans),bgM);
+    logs.push("intermediate, dl+ wrong -> "+rM.placement+" (expect dl): "+(rM.placement==="dl"?"OK":"FAIL"));
+    logs.push("weeksFor(345,6)="+weeksFor(345,6));
+    console.log("%cAI Journey self-check","font-weight:bold;color:#0E8C7F");
+    logs.forEach(function(l){console.log(" • "+l);});
+  }catch(e){ console.warn("self-check error",e); }
+})();
+</script>
+</body>
+</html>
