@@ -985,7 +985,7 @@ function demoBanner(){
 /* ---------- VIEWS ---------- */
 function viewWelcome(){
   var name=esc(state.name), w=state.weekly;
-  var resume = (state.reachedPath && state.name)
+  var resume = (state.reachedPath && state.name && !state._demo)
     ? '<div class="resume"><span>Welcome back, '+esc(state.name)+' — your progress is saved.</span>'
       +'<button class="btn btn-primary" id="bResume">Resume your journey&nbsp;→</button></div>'
     : '';
@@ -1416,7 +1416,7 @@ function bind(v){
         if(state.badges[sid]) delete state.badges[sid];   // un-completing a stage removes its badge
       }
       save(); render();
-      if(celebrate){ state._newBadge=null; }   // one-shot: animation already rendered
+      if(celebrate){ state._newBadge=null; save(); }   // one-shot: animation already rendered; persist the cleared flag
       var nt=document.querySelector('.topic[data-stage="'+sid+'"][data-topic="'+k+'"]');
       if(nt){ try{nt.focus({preventScroll:true});}catch(e){nt.focus();} }
     }
@@ -1513,6 +1513,19 @@ function doPlan(){
     L.push("");
     L.push("## Roles this path can lead to");
     ROLES.forEach(function(role){ L.push("- **"+role.name+"** — "+role.blurb+" (leans on: "+role.needs.map(function(n){return STAGES[n].name;}).join(", ")+")"); });
+    L.push("");
+    L.push("## How to use this file");
+    L.push("");
+    L.push("This is a Markdown (.md) file — plain text with light formatting. No special software needed.");
+    L.push("- Open it in Notion, Obsidian, VS Code, or any notes/text editor.");
+    L.push("- Tick a box by changing `[ ]` to `[x]` as you finish each sub-topic.");
+    L.push("- Most editors can print or export it to PDF.");
+    L.push("");
+    L.push("**Optional — turn this plan into your own web tracker.** If you use an AI coding tool (Claude Code, Gemini CLI, Codex, Cursor…), open this file there and ask:");
+    L.push("");
+    L.push("> Convert this Markdown learning plan into a single self-contained HTML file: an interactive tracker with collapsible stage cards, checkboxes that save to localStorage, and an overall progress bar. Keep every topic, project, and link exactly as written.");
+    L.push("");
+    L.push("You'll get a personal, offline progress tracker — and building it is itself a first taste of AI-assisted coding.");
     L.push("");
     L.push("---");
     L.push("Created by Veera Kotha · Built with Claude Opus 4.8");
